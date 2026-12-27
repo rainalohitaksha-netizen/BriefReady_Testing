@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BriefReady — Know what&#39;s agreed before you build</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4338CA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3730A3',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EEF2FF',
+        'secondary': '#5A5893',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E4E0F3',
+        'on-secondary-container': '#161A2B',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'background': '#FAF8F3',
+        'on-background': '#161A2B',
+        'surface': '#FAF8F3',
+        'surface-dim': '#E8E4DA',
+        'surface-bright': '#FAF8F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F2EA',
+        'surface-container': '#EFECE2',
+        'surface-container-high': '#EAE6DA',
+        'surface-container-highest': '#E3DFD1',
+        'on-surface': '#161A2B',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#474B5E',
+        'outline': '#6E7285',
+        'outline-variant': '#DCD7CC',
+        'inverse-surface': '#161A2B',
+        'inverse-on-surface': '#FAF8F3',
+        'confirmed': '#15803D',
+        'on-confirmed': '#FFFFFF',
+        'confirmed-container': '#DCFCE7',
+        'on-confirmed-container': '#14532D',
+        'confirmed-tint': '#F0FDF4',
+        'unclear': '#B45309',
+        'on-unclear': '#FFFFFF',
+        'unclear-container': '#FEF3C7',
+        'on-unclear-container': '#78350F',
+        'unclear-tint': '#FFFBEB',
+        'missing': '#B91C1C',
+        'on-missing': '#FFFFFF',
+        'missing-container': '#FEE2E2',
+        'on-missing-container': '#7F1D1D',
+        'missing-tint': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '160ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .editorial-shadow { box-shadow: 0 1px 2px rgba(22, 26, 43, 0.04), 0 8px 24px rgba(22, 26, 43, 0.05); }
+    .editorial-shadow-sm { box-shadow: 0 1px 2px rgba(22, 26, 43, 0.04), 0 4px 12px rgba(22, 26, 43, 0.04); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Slim Navbar -->
+  <header class="border-b border-outline-variant bg-surface-container-lowest sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="MarketingLanding.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm">
+        <span class="w-8 h-8 rounded-md bg-primary text-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_note</span>
+        </span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">BriefReady</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+        <a href="#how-it-works" class="hidden sm:inline-block font-label text-label-lg text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span data-design-text-token="label-lg">How it works</span>
+        </a>
+        <a href="#features" class="hidden sm:inline-block font-label text-label-lg text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span data-design-text-token="label-lg">Features</span>
+        </a>
+        <a href="../landing-paste/LandingPaste.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-lg bg-primary text-on-primary border border-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Review a request</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- Hero Section (12-column grid) -->
+    <section class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-section lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-section items-center">
+
+        <!-- Left 5 Cols: Copy & CTA -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-lg">
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              Know what&#39;s agreed before you build
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+              BriefReady turns a messy client message into a traceable project brief. Every line links back to the client&#39;s words, vague terms get flagged, and missing details stay visible.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../landing-paste/LandingPaste.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-lg bg-primary text-on-primary border border-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Review a request</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">See how it works</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Large Product Visual -->
+        <div class="lg:col-span-7">
+          <div id="hero-visual" class="relative bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl editorial-shadow">
+            <!-- Top Mini Window Header -->
+            <div class="flex items-center justify-between gap-gutter-md pb-gutter-md mb-gutter-lg border-b border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">fact_check</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Brief readiness</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-confirmed-tint text-confirmed border border-confirmed font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                  <span>2 Confirmed</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-unclear-tint text-unclear border border-unclear font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">help</span>
+                  <span>2 Unclear</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-missing-tint text-missing border border-dashed border-missing font-label text-label-sm tabular-nums">
+                  <svg class="w-3 h-3 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle>
+                  </svg>
+                  <span>2 Missing</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- SVG Fine Connector Lines -->
+            <svg id="hero-svg" class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-10" aria-hidden="true">
+              <path id="hero-line-1" d fill="none" stroke="#15803D" stroke-width="1.5" stroke-dasharray="3 3"></path>
+              <path id="hero-line-2" d fill="none" stroke="#B45309" stroke-width="1.5" stroke-dasharray="3 3"></path>
+              <circle id="hero-dot-1a" cx="0" cy="0" r="3" fill="#15803D"></circle>
+              <circle id="hero-dot-1b" cx="0" cy="0" r="3" fill="#15803D"></circle>
+              <circle id="hero-dot-2a" cx="0" cy="0" r="3" fill="#B45309"></circle>
+              <circle id="hero-dot-2b" cx="0" cy="0" r="3" fill="#B45309"></circle>
+            </svg>
+
+            <!-- Split Visual: Chat Message Left, Status Cards Right -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start relative z-20">
+              <!-- Chat Message -->
+              <div class="md:col-span-6 bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Client message</span>
+                <p class="font-body text-body-md text-on-surface leading-relaxed">
+                  &#34;Hi, we need a
+                  <mark id="hv-phrase-modern" class="px-gutter-xs py-0.5 rounded-sm bg-unclear-tint text-unclear border-b-2 border-unclear font-medium">modern</mark>
+                  <mark id="hv-phrase-bakery" class="px-gutter-xs py-0.5 rounded-sm bg-confirmed-tint text-on-surface border-b-2 border-confirmed">website for our bakery</mark>
+                  with a contact form and photo gallery. We need it
+                  <mark class="px-gutter-xs py-0.5 rounded-sm bg-unclear-tint text-unclear border-b-2 border-unclear font-medium">ASAP</mark>.
+                  We&#39;ll send the photos.&#34;
+                </p>
+              </div>
+
+              <!-- Status Cards Stack -->
+              <div class="md:col-span-6 flex flex-col gap-gutter-sm">
+                <!-- Confirmed Card -->
+                <div id="hv-card-confirmed" class="bg-surface-container-lowest border border-confirmed rounded-lg p-gutter-md editorial-shadow-sm flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Project goal</span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-confirmed-tint text-confirmed font-label text-label-sm">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                      <span>Confirmed</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Bakery website with contact form &amp; gallery.</p>
+                </div>
+
+                <!-- Unclear Card -->
+                <div id="hv-card-unclear" class="bg-surface-container-lowest border border-unclear rounded-lg p-gutter-md editorial-shadow-sm flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Visual direction</span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-unclear-tint text-unclear font-label text-label-sm">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">help</span>
+                      <span>Unclear</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">&#34;Modern&#34; has no visual references yet.</p>
+                </div>
+
+                <!-- Missing Card -->
+                <div class="bg-surface-container-lowest border border-dashed border-missing rounded-lg p-gutter-md editorial-shadow-sm flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Page count &amp; budget</span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-missing-tint text-missing font-label text-label-sm">
+                      <svg class="w-3 h-3 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle>
+                      </svg>
+                      <span>Missing</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Not mentioned. Never assumed.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3-Step Strip: Paste, Review, Send -->
+    <section id="how-it-works" class="border-y border-outline-variant bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-section lg:py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl editorial-shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-md bg-primary-tint text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_paste</span>
+              </span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">1. Paste</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Drop in any raw client email, Slack thread, or voice-note transcript. No formatting needed.
+            </p>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl editorial-shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-md bg-primary-tint text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">plagiarism</span>
+              </span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">2. Review</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Inspect every extracted item side by side with the original message, vague terms, and open gaps.
+            </p>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl editorial-shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-md bg-primary-tint text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              </span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">3. Send</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Copy an honest brief marked &#34;To be confirmed&#34; and a prioritized list of client questions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Feature Blocks with Mini UI Previews -->
+    <section id="features" class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-section lg:py-16 flex flex-col gap-section">
+      <div class="max-w-2xl flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Proofreader&#39;s clarity for client scoping</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+          Three focused tools keep you from guessing scope, budget, or timelines.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl">
+
+        <!-- Feature 1: Evidence Trace -->
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl editorial-shadow-sm flex flex-col justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Evidence Trace</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Hover or tap any brief item to trace directly back to the client&#39;s exact phrase—nothing is fabricated.
+            </p>
+          </div>
+
+          <!-- Mini UI Preview -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-sm font-body text-body-md text-on-surface">
+              &#34;...with a <mark class="px-gutter-xs rounded-sm bg-confirmed-tint text-on-surface border-b-2 border-confirmed">contact form and photo gallery</mark>.&#34;
+            </div>
+            <div class="flex items-center justify-center text-primary" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md">south</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-primary rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Requested features</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-confirmed-tint text-confirmed font-label text-label-sm">Confirmed</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 2: Vague Word Lens -->
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl editorial-shadow-sm flex flex-col justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Vague Word Lens</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Click subjective words like &#34;modern&#34; or &#34;ASAP&#34; to see why they create risk and copy a ready client question.
+            </p>
+          </div>
+
+          <!-- Mini UI Preview -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs font-body text-body-md text-on-surface">
+              <span>&#34;We need a</span>
+              <span class="px-gutter-xs rounded-sm bg-unclear-tint text-unclear border-b-2 border-unclear font-medium">modern</span>
+              <span>website&#34;</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-primary rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Ready client question</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">&#34;Can you share 2–3 sites whose style you like?&#34;</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 3: Close the Gap -->
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl editorial-shadow-sm flex flex-col justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Close the Gap</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Record the client&#39;s reply on any Unclear or Missing card. It turns Confirmed and updates the brief live.
+            </p>
+          </div>
+
+          <!-- Mini UI Preview -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Launch timeline</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-confirmed-tint text-confirmed font-label text-label-sm">Confirmed</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">May 15 before summer menu</span>
+              <span class="px-gutter-xs py-0.5 rounded-sm bg-primary-tint text-primary font-label text-label-sm">Client answer</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Simple Footer -->
+  <footer class="border-t border-outline-variant bg-surface-container-lowest">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-6 h-6 rounded-sm bg-primary text-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+        </span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">BriefReady</span>
+        <span class="text-outline-variant" aria-hidden="true">—</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Honest briefs from messy client messages.</span>
+      </div>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../landing-paste/LandingPaste.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">Review a request</a>
+        <a href="../review-workspace/ReviewWorkspace.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">Sample workspace</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const container = document.getElementById('hero-visual');
+      const pBakery = document.getElementById('hv-phrase-bakery');
+      const cConfirmed = document.getElementById('hv-card-confirmed');
+      const pModern = document.getElementById('hv-phrase-modern');
+      const cUnclear = document.getElementById('hv-card-unclear');
+
+      function connect(phraseEl, cardEl, pathId, dotAId, dotBId) {
+        const path = document.getElementById(pathId);
+        const dotA = document.getElementById(dotAId);
+        const dotB = document.getElementById(dotBId);
+        if (!phraseEl || !cardEl || window.innerWidth < 768) {
+          path.setAttribute('d', '');
+          dotA.setAttribute('opacity', '0');
+          dotB.setAttribute('opacity', '0');
+          return;
+        }
+        const cRect = container.getBoundingClientRect();
+        const sRect = phraseEl.getBoundingClientRect();
+        const tRect = cardEl.getBoundingClientRect();
+
+        const x1 = sRect.right - cRect.left;
+        const y1 = sRect.top + sRect.height / 2 - cRect.top;
+        const x2 = tRect.left - cRect.left;
+        const y2 = tRect.top + tRect.height / 2 - cRect.top;
+        const midX = (x1 + x2) / 2;
+
+        path.setAttribute('d', `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`);
+        dotA.setAttribute('cx', x1);
+        dotA.setAttribute('cy', y1);
+        dotA.setAttribute('opacity', '1');
+        dotB.setAttribute('cx', x2);
+        dotB.setAttribute('cy', y2);
+        dotB.setAttribute('opacity', '1');
+      }
+
+      function drawAll() {
+        connect(pBakery, cConfirmed, 'hero-line-1', 'hero-dot-1a', 'hero-dot-1b');
+        connect(pModern, cUnclear, 'hero-line-2', 'hero-dot-2a', 'hero-dot-2b');
+      }
+
+      window.addEventListener('resize', drawAll);
+      setTimeout(drawAll, 80);
+    })();
+  </script>
+
+
+</body></html>

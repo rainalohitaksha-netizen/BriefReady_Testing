@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile: Paste &amp; States — BriefReady</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4338CA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3730A3',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EEF2FF',
+        'secondary': '#5A5893',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E4E0F3',
+        'on-secondary-container': '#161A2B',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'background': '#FAF8F3',
+        'on-background': '#161A2B',
+        'surface': '#FAF8F3',
+        'surface-dim': '#E8E4DA',
+        'surface-bright': '#FAF8F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F2EA',
+        'surface-container': '#EFECE2',
+        'surface-container-high': '#EAE6DA',
+        'surface-container-highest': '#E3DFD1',
+        'on-surface': '#161A2B',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#474B5E',
+        'outline': '#6E7285',
+        'outline-variant': '#DCD7CC',
+        'inverse-surface': '#161A2B',
+        'inverse-on-surface': '#FAF8F3',
+        'confirmed': '#15803D',
+        'on-confirmed': '#FFFFFF',
+        'confirmed-container': '#DCFCE7',
+        'on-confirmed-container': '#14532D',
+        'confirmed-tint': '#F0FDF4',
+        'unclear': '#B45309',
+        'on-unclear': '#FFFFFF',
+        'unclear-container': '#FEF3C7',
+        'on-unclear-container': '#78350F',
+        'unclear-tint': '#FFFBEB',
+        'missing': '#B91C1C',
+        'on-missing': '#FFFFFF',
+        'missing-container': '#FEE2E2',
+        'on-missing-container': '#7F1D1D',
+        'missing-tint': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '160ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes screenEnter {
+      from { opacity: 0; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes barFillOnce {
+      from { width: 18%; }
+      to { width: 78%; }
+    }
+    .screen-enter { animation: screenEnter 250ms ease-out both; }
+    .loading-fill-once { animation: barFillOnce 700ms ease-out forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Header -->
+  <header class="border-b border-outline-variant bg-surface-container-lowest sticky top-0 z-30">
+    <div class="px-page-margin-mobile py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="MobilePaste.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <span class="w-8 h-8 rounded-md bg-primary text-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_note</span>
+        </span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">BriefReady</span>
+      </a>
+      <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-primary border border-primary font-label text-label-sm">Step 1 of 4</span>
+    </div>
+  </header>
+
+  <!-- Main Mobile Content -->
+  <main class="screen-enter flex-1 px-page-margin-mobile py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Compact Hero with One-Shot Typing Effect -->
+    <section class="flex flex-col gap-gutter-xs">
+      <h1 id="m-hero-headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance min-h-[4.5rem]">Turn a messy message into an honest brief.</h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        Every line is traced to the client&#39;s words. Gaps stay visible—never invented.
+      </p>
+    </section>
+
+    <!-- State Switcher Tabs (Empty / Loading / Error) -->
+    <div role="tablist" aria-label="Input states" class="grid grid-cols-3 p-gutter-xs rounded-md bg-surface-container border border-outline-variant">
+      <button role="tab" id="tab-empty" aria-selected="true" tabindex="0" class="px-gutter-sm py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer transition-colors duration-state-change ease-out">
+        Empty
+      </button>
+      <button role="tab" id="tab-loading" aria-selected="false" tabindex="-1" class="px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer transition-colors duration-state-change ease-out">
+        Loading
+      </button>
+      <button role="tab" id="tab-error" aria-selected="false" tabindex="-1" class="px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer transition-colors duration-state-change ease-out">
+        Error
+      </button>
+    </div>
+
+    <!-- Paste Card -->
+    <section aria-labelledby="mobile-paste-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-sm">
+        <h2 id="mobile-paste-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Paste client request</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Email, Slack thread, or meeting notes</p>
+      </div>
+
+      <!-- Empty / Error Input Container -->
+      <div id="m-input-wrap" class="flex flex-col gap-gutter-sm">
+        <label for="m-client-input" class="sr-only">Client message</label>
+        <textarea id="m-client-input" rows="5" placeholder="Paste your client&#39;s message here, or tap &#39;Try an example&#39; below..." aria-describedby="m-hint m-error" class="w-full rounded-md bg-surface text-on-surface placeholder-on-surface-variant border border-outline-variant p-gutter-md font-body text-body-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary transition-colors duration-state-change ease-out"></textarea>
+
+        <div id="m-hint" class="flex items-center justify-between gap-gutter-sm text-on-surface-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Nothing sent until you tap Review</span>
+          <span id="m-char-count" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">0 chars</span>
+        </div>
+
+        <!-- Error State Banner -->
+        <div id="m-error" role="alert" hidden class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-missing-tint border border-missing text-missing">
+          <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Message is empty</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Paste a client message or tap &#34;Try an example&#34; to trace requirements.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading State Container (One-shot progress fill, no looping) -->
+      <div id="m-loading-wrap" hidden aria-live="polite" class="py-gutter-lg px-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">hourglass_top</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Marking up message...</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Matching confirmed phrases, flagging vague words, and listing missing details.
+        </p>
+        <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+          <div id="m-loading-bar" class="h-full bg-primary rounded-full" style="width: 78%"></div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+        <button id="m-example-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">auto_fix_high</span>
+          <span>Try an example</span>
+        </button>
+        <a id="m-review-btn" href="../mobile-review/MobileReview.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-primary text-on-primary border border-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+          <span>Review request</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Status Legend -->
+    <section aria-label="Status key" class="flex flex-col gap-gutter-sm">
+      <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-confirmed-tint text-confirmed border border-confirmed font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+          <span>Confirmed</span>
+        </span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-right">Directly stated</span>
+      </div>
+      <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-unclear-tint text-unclear border border-unclear font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">help</span>
+          <span>Unclear</span>
+        </span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-right">Vague word flagged</span>
+      </div>
+      <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-missing-tint text-missing border border-dashed border-missing font-label text-label-sm">
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle></svg>
+          <span>Missing</span>
+        </span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-right">Never mentioned</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const HEADLINE_TEXT = "Turn a messy message into an honest brief.";
+      const SAMPLE = "Hi, we need a modern website for our bakery with a contact form and photo gallery. We need it ASAP. We'll send the photos.";
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const headlineEl = document.getElementById('m-hero-headline');
+      const tabEmpty = document.getElementById('tab-empty');
+      const tabLoading = document.getElementById('tab-loading');
+      const tabError = document.getElementById('tab-error');
+      const inputWrap = document.getElementById('m-input-wrap');
+      const loadingWrap = document.getElementById('m-loading-wrap');
+      const loadingBar = document.getElementById('m-loading-bar');
+      const errorBox = document.getElementById('m-error');
+      const textarea = document.getElementById('m-client-input');
+      const charCount = document.getElementById('m-char-count');
+
+      // One-shot typing effect on headline
+      let alreadyTypedHeadline = false;
+      try { alreadyTypedHeadline = sessionStorage.getItem('briefready_m_headline_typed') === '1'; } catch (e) {}
+      if (!reducedMotion && !alreadyTypedHeadline) {
+        try { sessionStorage.setItem('briefready_m_headline_typed', '1'); } catch (e) {}
+        headlineEl.textContent = '';
+        let i = 0;
+        const hTimer = setInterval(function () {
+          i += 2;
+          headlineEl.textContent = HEADLINE_TEXT.slice(0, i);
+          if (i >= HEADLINE_TEXT.length) {
+            headlineEl.textContent = HEADLINE_TEXT;
+            clearInterval(hTimer);
+          }
+        }, 24);
+      }
+
+      function setState(mode) {
+        [tabEmpty, tabLoading, tabError].forEach(function (t) {
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('tabindex', '-1');
+          t.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          t.classList.add('text-on-surface-variant');
+        });
+        const active = mode === 'loading' ? tabLoading : mode === 'error' ? tabError : tabEmpty;
+        active.setAttribute('aria-selected', 'true');
+        active.setAttribute('tabindex', '0');
+        active.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+        active.classList.remove('text-on-surface-variant');
+
+        if (mode === 'loading') {
+          inputWrap.hidden = true;
+          loadingWrap.hidden = false;
+          loadingBar.classList.remove('loading-fill-once');
+          void loadingBar.offsetWidth;
+          loadingBar.classList.add('loading-fill-once');
+        } else if (mode === 'error') {
+          inputWrap.hidden = false;
+          loadingWrap.hidden = true;
+          errorBox.hidden = false;
+          textarea.classList.add('border-missing');
+        } else {
+          inputWrap.hidden = false;
+          loadingWrap.hidden = true;
+          errorBox.hidden = true;
+          textarea.classList.remove('border-missing');
+        }
+      }
+
+      tabEmpty.addEventListener('click', function () { setState('empty'); });
+      tabLoading.addEventListener('click', function () { setState('loading'); });
+      tabError.addEventListener('click', function () { setState('error'); });
+
+      textarea.addEventListener('input', function () {
+        charCount.textContent = textarea.value.length + ' chars';
+        if (textarea.value.trim().length > 0) {
+          errorBox.hidden = true;
+          textarea.classList.remove('border-missing');
+        }
+      });
+
+      // One-shot typing effect on sample message when "Try an example" is tapped
+      let sampleTypingTimer = null;
+      document.getElementById('m-example-btn').addEventListener('click', function () {
+        setState('empty');
+        if (sampleTypingTimer) clearInterval(sampleTypingTimer);
+        if (reducedMotion) {
+          textarea.value = SAMPLE;
+          charCount.textContent = SAMPLE.length + ' chars';
+          return;
+        }
+        textarea.value = '';
+        let idx = 0;
+        sampleTypingTimer = setInterval(function () {
+          idx += 4;
+          textarea.value = SAMPLE.slice(0, idx);
+          charCount.textContent = textarea.value.length + ' chars';
+          if (idx >= SAMPLE.length) {
+            textarea.value = SAMPLE;
+            charCount.textContent = SAMPLE.length + ' chars';
+            clearInterval(sampleTypingTimer);
+          }
+        }, 18);
+      });
+
+      document.getElementById('m-review-btn').addEventListener('click', function (e) {
+        if (!textarea.value.trim()) {
+          e.preventDefault();
+          setState('error');
+          textarea.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

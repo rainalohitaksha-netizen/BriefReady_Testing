@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editable Brief — BriefReady</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4338CA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3730A3',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EEF2FF',
+        'secondary': '#5A5893',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E4E0F3',
+        'on-secondary-container': '#161A2B',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'background': '#FAF8F3',
+        'on-background': '#161A2B',
+        'surface': '#FAF8F3',
+        'surface-dim': '#E8E4DA',
+        'surface-bright': '#FAF8F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F2EA',
+        'surface-container': '#EFECE2',
+        'surface-container-high': '#EAE6DA',
+        'surface-container-highest': '#E3DFD1',
+        'on-surface': '#161A2B',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#474B5E',
+        'outline': '#6E7285',
+        'outline-variant': '#DCD7CC',
+        'inverse-surface': '#161A2B',
+        'inverse-on-surface': '#FAF8F3',
+        'confirmed': '#15803D',
+        'on-confirmed': '#FFFFFF',
+        'confirmed-container': '#DCFCE7',
+        'on-confirmed-container': '#14532D',
+        'confirmed-tint': '#F0FDF4',
+        'unclear': '#B45309',
+        'on-unclear': '#FFFFFF',
+        'unclear-container': '#FEF3C7',
+        'on-unclear-container': '#78350F',
+        'unclear-tint': '#FFFBEB',
+        'missing': '#B91C1C',
+        'on-missing': '#FFFFFF',
+        'missing-container': '#FEE2E2',
+        'on-missing-container': '#7F1D1D',
+        'missing-tint': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '160ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Workspace Header -->
+  <header class="border-b border-outline-variant bg-surface-container-lowest sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <!-- Left: Brand + Project Name -->
+      <div class="flex items-center gap-gutter-md">
+        <a href="../landing-paste/LandingPaste.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm">
+          <span class="w-8 h-8 rounded-md bg-primary text-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_note</span>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">BriefReady</span>
+        </a>
+        <span class="text-outline-variant hidden sm:inline" aria-hidden="true">/</span>
+        <span data-design-text-token="title-md" class="hidden sm:inline font-title text-title-md text-on-surface">Bakery Website</span>
+      </div>
+
+      <!-- Center: Step Indicator (Paste, Review, Brief, Questions) -->
+      <nav aria-label="Brief steps" class="flex flex-wrap items-center gap-gutter-xs sm:gap-gutter-sm">
+        <a href="../landing-paste/LandingPaste.html" class="inline-flex items-center gap-gutter-xs px-gutter-xs sm:px-gutter-sm py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-5 h-5 rounded-full bg-confirmed-tint text-confirmed inline-flex items-center justify-center text-label-sm">1</span>
+          <span data-design-text-token="label-md">Paste</span>
+        </a>
+        <span class="text-outline-variant" aria-hidden="true">›</span>
+        <a href="../review-workspace/ReviewWorkspace.html" class="inline-flex items-center gap-gutter-xs px-gutter-xs sm:px-gutter-sm py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-5 h-5 rounded-full bg-confirmed-tint text-confirmed inline-flex items-center justify-center text-label-sm">2</span>
+          <span data-design-text-token="label-md">Review</span>
+        </a>
+        <span class="text-outline-variant" aria-hidden="true">›</span>
+        <a href="EditableBrief.html" aria-current="step" class="inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-xs rounded-md bg-primary-tint text-primary border border-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-5 h-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center text-label-sm">3</span>
+          <span data-design-text-token="label-md">Brief</span>
+        </a>
+        <span class="text-outline-variant" aria-hidden="true">›</span>
+        <a href="../client-questions/ClientQuestions.html" class="inline-flex items-center gap-gutter-xs px-gutter-xs sm:px-gutter-sm py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-5 h-5 rounded-full bg-surface-container text-on-surface-variant inline-flex items-center justify-center text-label-sm">4</span>
+          <span data-design-text-token="label-md">Questions</span>
+        </a>
+      </nav>
+
+      <!-- Right: Segmented Readiness Bar with Counts -->
+      <div class="flex flex-wrap items-center gap-gutter-md" role="status" aria-live="polite">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-confirmed-tint text-confirmed border border-confirmed tabular-nums">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">3 Confirmed</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-unclear-tint text-unclear border border-unclear tabular-nums">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">help</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">2 Unclear</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-missing-tint text-missing border border-dashed border-missing tabular-nums">
+            <svg class="w-3 h-3 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">4 Missing</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Document Action Subheader -->
+  <section class="border-b border-outline-variant bg-surface-container-low">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Project Brief: Bakery Website</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Edit any section directly. Unconfirmed items remain marked &#34;To be confirmed&#34;.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <a href="../client-questions/ClientQuestions.html" class="px-gutter-lg py-gutter-sm rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Ask client (6)</span>
+        </a>
+        <button id="copy-brief-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary border border-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+          <span id="copy-brief-label" data-design-text-token="label-lg" class="font-label text-label-lg">Copy brief</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <!-- Mobile Tabs -->
+    <div class="md:hidden" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+      <div role="tablist" aria-label="Brief views" class="grid grid-cols-2 p-gutter-xs rounded-md bg-surface-container border border-outline-variant">
+        <button role="tab" id="brief-tab-doc" aria-selected="true" aria-controls="brief-pane-doc" tabindex="0" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md cursor-pointer">
+          <span data-design-text-token="label-md">Brief document</span>
+        </button>
+        <button role="tab" id="brief-tab-checklist" aria-selected="false" aria-controls="brief-pane-checklist" tabindex="-1" class="px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant font-label text-label-md cursor-pointer">
+          <span data-design-text-token="label-md">Deliverables (6)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left 2 Cols (lg+): Section Navigation -->
+      <nav aria-label="Brief sections" class="hidden lg:flex lg:col-span-2 lg:sticky lg:top-24 flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-gutter-sm pb-gutter-xs border-b border-outline-variant">Sections</span>
+        <a href="#sec-summary" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-tint text-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">1. Summary</a>
+        <a href="#sec-pages" class="px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">2. Scope &amp; pages</a>
+        <a href="#sec-visual" class="px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">3. Visual direction</a>
+        <a href="#sec-timeline" class="px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">4. Timeline &amp; budget</a>
+        <a href="#sec-assets" class="px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">5. Content &amp; assets</a>
+      </nav>
+
+      <!-- Center: Paper-like Editable Brief Document -->
+      <article id="brief-pane-doc" class="md:col-span-8 lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
+        <!-- Section 1: Summary -->
+        <section id="sec-summary" class="scroll-mt-24 flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">1. Project summary</h2>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-confirmed-tint text-confirmed border border-confirmed">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+            </span>
+          </div>
+          <label for="brief-summary" class="sr-only">Project summary</label>
+          <textarea id="brief-summary" rows="2" class="w-full rounded-md bg-surface text-on-surface border border-outline-variant p-gutter-md font-body text-body-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">Build a website for the client&#39;s bakery featuring a contact form and a photo gallery.</textarea>
+        </section>
+
+        <!-- Section 2: Scope & Pages -->
+        <section id="sec-pages" class="scroll-mt-24 flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">2. Scope &amp; pages</h2>
+            <span id="chip-pages" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-unclear-tint text-unclear border border-unclear">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">help</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">To be confirmed</span>
+            </span>
+          </div>
+          <label for="brief-pages" class="sr-only">Scope and pages</label>
+          <textarea id="brief-pages" rows="3" class="w-full rounded-md bg-surface text-on-surface border border-outline-variant p-gutter-md font-body text-body-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">Confirmed features: contact form and photo gallery. Total page count and additional pages (e.g., menu, hours, about) are to be confirmed with the client.</textarea>
+        </section>
+
+        <!-- Section 3: Visual Direction -->
+        <section id="sec-visual" class="scroll-mt-24 flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">3. Visual direction</h2>
+            <span id="chip-visual" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-unclear-tint text-unclear border border-unclear">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">help</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">To be confirmed</span>
+            </span>
+          </div>
+          <label for="brief-visual" class="sr-only">Visual direction</label>
+          <textarea id="brief-visual" rows="2" class="w-full rounded-md bg-surface text-on-surface border border-outline-variant p-gutter-md font-body text-body-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">Client requested a &#34;modern&#34; look. Specific style references and brand assets are to be confirmed.</textarea>
+        </section>
+
+        <!-- Section 4: Timeline & Budget -->
+        <section id="sec-timeline" class="scroll-mt-24 flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">4. Timeline &amp; budget</h2>
+            <span id="chip-timeline" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-unclear-tint text-unclear border border-unclear">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">help</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">To be confirmed</span>
+            </span>
+          </div>
+          <label for="brief-timeline" class="sr-only">Timeline and budget</label>
+          <textarea id="brief-timeline" rows="2" class="w-full rounded-md bg-surface text-on-surface border border-outline-variant p-gutter-md font-body text-body-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">Target launch: Client stated &#34;ASAP&#34; (exact calendar date to be confirmed). Budget: Not yet specified.</textarea>
+        </section>
+
+        <!-- Section 5: Content & Assets -->
+        <section id="sec-assets" class="scroll-mt-24 flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">5. Content &amp; assets</h2>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-confirmed-tint text-confirmed border border-confirmed">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Photos confirmed</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-unclear-tint text-unclear border border-unclear">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">help</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Copy TBC</span>
+              </span>
+            </div>
+          </div>
+          <label for="brief-assets" class="sr-only">Content and assets</label>
+          <textarea id="brief-assets" rows="2" class="w-full rounded-md bg-surface text-on-surface border border-outline-variant p-gutter-md font-body text-body-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">Client will send bakery photos. Written page copy and photo delivery date are to be confirmed.</textarea>
+        </section>
+      </article>
+
+      <!-- Right 4 Cols: Sticky Deliverables Checklist -->
+      <aside id="brief-pane-checklist" aria-labelledby="checklist-heading" class="hidden md:flex md:col-span-4 md:sticky md:top-24 flex-col gap-gutter-lg bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg">
+        <div class="border-b border-outline-variant pb-gutter-md flex flex-col gap-gutter-xs">
+          <h2 id="checklist-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Deliverables checklist</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Track confirmed scope and open client dependencies.</p>
+        </div>
+
+        <ul class="flex flex-col gap-gutter-md">
+          <li class="flex items-start gap-gutter-sm">
+            <input id="chk-1" type="checkbox" checked class="mt-1 rounded-sm text-primary border-outline-variant focus:ring-primary">
+            <label for="chk-1" class="flex flex-col gap-gutter-xs cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Bakery website foundation</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-confirmed">Confirmed</span>
+            </label>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <input id="chk-2" type="checkbox" checked class="mt-1 rounded-sm text-primary border-outline-variant focus:ring-primary">
+            <label for="chk-2" class="flex flex-col gap-gutter-xs cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Contact form</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-confirmed">Confirmed</span>
+            </label>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <input id="chk-3" type="checkbox" checked class="mt-1 rounded-sm text-primary border-outline-variant focus:ring-primary">
+            <label for="chk-3" class="flex flex-col gap-gutter-xs cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Photo gallery</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-confirmed">Confirmed</span>
+            </label>
+          </li>
+          <li class="flex items-start gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <input id="chk-4" type="checkbox" class="mt-1 rounded-sm text-primary border-outline-variant focus:ring-primary">
+            <label for="chk-4" class="flex flex-col gap-gutter-xs cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Confirm page count &amp; sitemap</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-unclear">To be confirmed</span>
+            </label>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <input id="chk-5" type="checkbox" class="mt-1 rounded-sm text-primary border-outline-variant focus:ring-primary">
+            <label for="chk-5" class="flex flex-col gap-gutter-xs cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Receive bakery photos</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Client promised</span>
+            </label>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <input id="chk-6" type="checkbox" class="mt-1 rounded-sm text-primary border-outline-variant focus:ring-primary">
+            <label for="chk-6" class="flex flex-col gap-gutter-xs cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Confirm launch date &amp; budget</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-unclear">To be confirmed</span>
+            </label>
+          </li>
+        </ul>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // Mobile Tabs
+      const tabDoc = document.getElementById('brief-tab-doc');
+      const tabChk = document.getElementById('brief-tab-checklist');
+      const paneDoc = document.getElementById('brief-pane-doc');
+      const paneChk = document.getElementById('brief-pane-checklist');
+
+      function setTab(which) {
+        const isDoc = which === 'doc';
+        tabDoc.setAttribute('aria-selected', isDoc ? 'true' : 'false');
+        tabChk.setAttribute('aria-selected', isDoc ? 'false' : 'true');
+        if (isDoc) {
+          tabDoc.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          tabChk.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          paneDoc.classList.remove('hidden');
+          paneChk.classList.add('hidden');
+        } else {
+          tabChk.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          tabDoc.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          paneChk.classList.remove('hidden');
+          paneChk.classList.add('flex');
+          paneDoc.classList.add('hidden');
+        }
+      }
+      tabDoc.addEventListener('click', function () { setTab('doc'); });
+      tabChk.addEventListener('click', function () { setTab('checklist'); });
+
+      // Hydrate any Client answers saved in ReviewWorkspace
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('briefready_answers') || '{}');
+        if (saved.visual) {
+          document.getElementById('brief-visual').value = saved.visual;
+          document.getElementById('chip-visual').innerHTML = '<span data-design-text-token="label-sm" class="font-label text-label-sm">Client answer</span>';
+          document.getElementById('chip-visual').className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-primary-tint text-primary border border-outline-variant';
+        }
+        if (saved.pages) {
+          document.getElementById('brief-pages').value = saved.pages;
+          document.getElementById('chip-pages').innerHTML = '<span data-design-text-token="label-sm" class="font-label text-label-sm">Client answer</span>';
+          document.getElementById('chip-pages').className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-primary-tint text-primary border border-outline-variant';
+        }
+        if (saved.timeline) {
+          document.getElementById('brief-timeline').value = saved.timeline;
+          document.getElementById('chip-timeline').innerHTML = '<span data-design-text-token="label-sm" class="font-label text-label-sm">Client answer</span>';
+          document.getElementById('chip-timeline').className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-primary-tint text-primary border border-outline-variant';
+        }
+      } catch (e) {}
+
+      // Copy brief
+      const copyBtn = document.getElementById('copy-brief-btn');
+      const copyLabel = document.getElementById('copy-brief-label');
+      copyBtn.addEventListener('click', function () {
+        const text = [
+          'PROJECT BRIEF: BAKERY WEBSITE',
+          '',
+          '1. Summary: ' + document.getElementById('brief-summary').value,
+          '2. Scope & Pages: ' + document.getElementById('brief-pages').value,
+          '3. Visual Direction: ' + document.getElementById('brief-visual').value,
+          '4. Timeline & Budget: ' + document.getElementById('brief-timeline').value,
+          '5. Content & Assets: ' + document.getElementById('brief-assets').value
+        ].join('\n');
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        copyLabel.textContent = 'Copied brief';
+        setTimeout(function () { copyLabel.textContent = 'Copy brief'; }, 2000);
+      });
+    })();
+  </script>
+
+
+</body></html>

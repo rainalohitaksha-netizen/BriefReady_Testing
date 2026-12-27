@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BriefReady Editable Project Brief — Review, edit, save, copy, and export your honest project brief to PDF.">
+  <title>Editable Project Brief — BriefReady</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/colors-and-fonts.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body data-page="brief">
+
+  <!-- Shared Workspace Header -->
+  <header class="site-header no-print">
+    <div class="container header-inner" style="flex-wrap: wrap;">
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" aria-label="BriefReady Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+          </span>
+          <span class="brand-name">BriefReady</span>
+        </a>
+        <span class="header-divider" aria-hidden="true">/</span>
+        <span id="brief-header-project-name" class="header-project-name">Project Brief</span>
+      </div>
+
+      <!-- Segmented View Toggle Bar -->
+      <nav class="nav-toggle-bar nav-toggle-bar--app" aria-label="Workspace section toggle">
+        <a href="workspace.html" class="nav-toggle-item">
+          <i data-lucide="clipboard-paste" class="icon-sm" aria-hidden="true"></i>
+          <span>Request</span>
+        </a>
+        <a href="workspace.html#review" class="nav-toggle-item">
+          <i data-lucide="scan-search" class="icon-sm" aria-hidden="true"></i>
+          <span>Analysis</span>
+        </a>
+        <a href="#sec-questions" class="nav-toggle-item">
+          <i data-lucide="message-square-text" class="icon-sm" aria-hidden="true"></i>
+          <span>Questions</span>
+        </a>
+        <a href="brief.html" class="nav-toggle-item is-active" aria-current="page">
+          <i data-lucide="file-edit" class="icon-sm" aria-hidden="true"></i>
+          <span>Brief</span>
+        </a>
+      </nav>
+
+      <div class="readiness-cluster" role="status" aria-live="polite">
+        <div class="readiness-pills">
+          <span class="status-pill status-pill--confirmed">
+            <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+            <span><span id="brief-count-confirmed">0</span> Confirmed</span>
+          </span>
+          <span class="status-pill status-pill--unclear">
+            <i data-lucide="help-circle" class="icon-sm" aria-hidden="true"></i>
+            <span><span id="brief-count-unclear">0</span> Unclear</span>
+          </span>
+          <span class="status-pill status-pill--missing">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle></svg>
+            <span><span id="brief-count-missing">0</span> Missing</span>
+          </span>
+        </div>
+      </div>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+        <i data-lucide="menu" class="icon-md" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="workspace.html" class="nav-link">Workspace &amp; Analyser</a>
+      <a href="brief.html" class="nav-link active">Editable Brief</a>
+    </nav>
+  </header>
+
+  <!-- Document Action Subheader -->
+  <section class="no-print" style="border-bottom: 1px solid var(--color-outline-variant); background-color: var(--color-surface-container-low);">
+    <div class="container" style="padding-block: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <h1 id="brief-page-heading" class="headline-lg">Editable Project Brief</h1>
+        <p class="body-md">Edit any section directly. Confirmed details are locked in; unresolved items remain clearly marked <strong>"To be confirmed"</strong>.</p>
+      </div>
+
+      <div class="brief-subheader-actions" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+        <button type="button" id="save-brief-btn" class="btn btn-secondary">
+          <i data-lucide="save" class="icon-sm" aria-hidden="true"></i>
+          <span>Save</span>
+        </button>
+        <button type="button" id="copy-brief-btn" class="btn btn-secondary">
+          <i data-lucide="copy" class="icon-sm" aria-hidden="true"></i>
+          <span id="copy-brief-label">Copy Brief</span>
+        </button>
+        <button type="button" id="print-brief-btn" class="btn btn-primary">
+          <i data-lucide="printer" class="icon-sm" aria-hidden="true"></i>
+          <span>Print / Save as PDF</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Empty Notice Banner (if user opened brief.html directly before analysing) -->
+  <div id="brief-demo-banner" class="container no-print" hidden style="padding-top: 20px;">
+    <div class="alert-banner alert-banner--info" style="justify-content: space-between; align-items: center; flex-wrap: wrap;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <i data-lucide="info" class="icon-md" style="color: var(--color-primary);" aria-hidden="true"></i>
+        <span>No analysed project loaded yet — paste and analyse a client request in the Workspace, or fill in the brief fields directly below.</span>
+      </div>
+      <a href="workspace.html" class="btn btn-soft btn-sm">Go to Workspace</a>
+    </div>
+  </div>
+
+  <!-- Mobile Pane Switcher -->
+  <div class="container no-print" style="padding-top: 16px;">
+    <div class="mobile-pane-tabs segmented-tabs segmented-tabs--full" role="tablist" aria-label="Brief views">
+      <button type="button" role="tab" id="brief-tab-doc" class="segmented-tab is-active" aria-selected="true" aria-controls="brief-pane-doc">Brief Document</button>
+      <button type="button" role="tab" id="brief-tab-side" class="segmented-tab" aria-selected="false" aria-controls="brief-pane-sidebar">Checklist &amp; Questions</button>
+    </div>
+  </div>
+
+  <!-- Main 3-Column Brief Editor -->
+  <main class="container brief-layout">
+
+    <!-- Left Sticky Section Nav -->
+    <nav class="brief-toc no-print" aria-label="Brief sections">
+      <span class="label-sm" style="padding: 4px 10px 8px; color: var(--color-outline); border-bottom: 1px solid var(--color-outline-variant); text-transform: uppercase; letter-spacing: 0.06em;">Sections</span>
+      <a href="#sec-title" class="brief-toc-link is-active">1. Project Title</a>
+      <a href="#sec-overview" class="brief-toc-link">2. Overview</a>
+      <a href="#sec-objectives" class="brief-toc-link">3. Objectives</a>
+      <a href="#sec-confirmed" class="brief-toc-link">4. Confirmed Scope</a>
+      <a href="#sec-unresolved" class="brief-toc-link">5. Unresolved Items</a>
+      <a href="#sec-deliverables" class="brief-toc-link">6. Deliverables</a>
+      <a href="#sec-client-resp" class="brief-toc-link">7. Client Role</a>
+      <a href="#sec-dev-resp" class="brief-toc-link">8. Developer Role</a>
+      <a href="#sec-questions" class="brief-toc-link">9. Client Questions</a>
+    </nav>
+
+    <!-- Center: Paper-Like Editable Brief Document -->
+    <article id="brief-pane-doc" class="brief-paper">
+
+      <!-- Print-only Header -->
+      <div class="print-header-meta">
+        <div>
+          <strong style="font-family: var(--font-display); font-size: 16pt;">BriefReady — Project Brief</strong>
+          <div id="print-date-stamp" style="font-size: 9pt; color: #474B5E; margin-top: 2px;"></div>
+        </div>
+        <div id="print-readiness-summary" style="font-size: 9.5pt; font-weight: 600;"></div>
+      </div>
+
+      <!-- 1. Project Title -->
+      <section id="sec-title" class="brief-section">
+        <div class="brief-section-head">
+          <h2 class="headline-md">1. Project Title</h2>
+          <span class="status-pill status-pill--confirmed">Confirmed</span>
+        </div>
+        <label for="brief-title" class="sr-only">Project title</label>
+        <input type="text" id="brief-title" class="text-input" placeholder="Enter project title">
+        <div class="print-only-value" data-print-for="brief-title"></div>
+      </section>
+
+      <!-- 2. Project Overview -->
+      <section id="sec-overview" class="brief-section">
+        <div class="brief-section-head">
+          <h2 class="headline-md">2. Project Overview</h2>
+          <span id="badge-overview" class="status-pill status-pill--confirmed">Confirmed</span>
+        </div>
+        <label for="brief-overview" class="sr-only">Project overview</label>
+        <textarea id="brief-overview" class="text-area" rows="3"></textarea>
+        <div class="print-only-value" data-print-for="brief-overview"></div>
+      </section>
+
+      <!-- 3. Project Objectives -->
+      <section id="sec-objectives" class="brief-section">
+        <div class="brief-section-head">
+          <h2 class="headline-md">3. Project Objectives</h2>
+          <span id="badge-objectives" class="tbc-chip">Partially Confirmed</span>
+        </div>
+        <label for="brief-objectives" class="sr-only">Project objectives</label>
+        <textarea id="brief-objectives" class="text-area" rows="3"></textarea>
+        <div class="print-only-value" data-print-for="brief-objectives"></div>
+      </section>
+
+      <!-- 4. Confirmed Requirements -->
+      <section id="sec-confirmed" class="brief-section">
+        <div class="brief-section-head">
+          <h2 class="headline-md">4. Confirmed Requirements</h2>
+          <span class="status-pill status-pill--confirmed">Evidence-Backed</span>
+        </div>
+        <p class="body-md no-print" style="font-size: 13px;">Only requirements explicitly stated by the client or recorded via client answers.</p>
+        <label for="brief-confirmed" class="sr-only">Confirmed requirements</label>
+        <textarea id="brief-confirmed" class="text-area" rows="5"></textarea>
+        <div class="print-only-value" data-print-for="brief-confirmed"></div>
+      </section>
+
+      <!-- 5. Unresolved Requirements -->
+      <section id="sec-unresolved" class="brief-section">
+        <div class="brief-section-head">
+          <h2 class="headline-md">5. Unresolved Requirements</h2>
+          <span id="badge-unresolved" class="tbc-chip">To be confirmed</span>
+        </div>
+        <p class="body-md no-print" style="font-size: 13px;">Unclear phrases and missing details that must be confirmed before quoting or building.</p>
+        <label for="brief-unresolved" class="sr-only">Unresolved requirements</label>
+        <textarea id="brief-unresolved" class="text-area" rows="5"></textarea>
+        <div class="print-only-value" data-print-for="brief-unresolved"></div>
+      </section>
+
+      <!-- 6. Deliverables -->
+      <section id="sec-deliverables" class="brief-section">
+        <div class="brief-section-head">
+          <h2 class="headline-md">6. Deliverables</h2>
+          <span id="badge-deliverables" class="tbc-chip">Confirmed + TBC</span>
+        </div>
+        <label for="brief-deliverables" class="sr-only">Deliverables</label>
+        <textarea id="brief-deliverables" class="text-area" rows="4"></textarea>
+        <div class="print-only-value" data-print-for="brief-deliverables"></div>
+      </section>
+
+      <!-- 7. Client Responsibilities -->
+      <section id="sec-client-resp" class="brief-section">
+        <div class="brief-section-head">
+          <h2 class="headline-md">7. Client Responsibilities</h2>
+          <span id="badge-client-resp" class="tbc-chip">To be confirmed</span>
+        </div>
+        <label for="brief-client-resp" class="sr-only">Client responsibilities</label>
+        <textarea id="brief-client-resp" class="text-area" rows="3"></textarea>
+        <div class="print-only-value" data-print-for="brief-client-resp"></div>
+      </section>
+
+      <!-- 8. Developer Responsibilities -->
+      <section id="sec-dev-resp" class="brief-section">
+        <div class="brief-section-head">
+          <h2 class="headline-md">8. Developer Responsibilities</h2>
+          <span id="badge-dev-resp" class="tbc-chip">Confirmed scope only</span>
+        </div>
+        <label for="brief-dev-resp" class="sr-only">Developer responsibilities</label>
+        <textarea id="brief-dev-resp" class="text-area" rows="3"></textarea>
+        <div class="print-only-value" data-print-for="brief-dev-resp"></div>
+      </section>
+
+      <!-- 9. Questions Requiring Client Approval -->
+      <section id="sec-questions" class="brief-section">
+        <div class="brief-section-head">
+          <h2 class="headline-md">9. Questions Requiring Client Approval</h2>
+          <button type="button" id="brief-copy-all-q-btn" class="btn btn-soft btn-sm no-print">
+            <i data-lucide="copy" class="icon-sm" aria-hidden="true"></i>
+            <span>Copy All Questions</span>
+          </button>
+        </div>
+        <label for="brief-questions-text" class="sr-only">Questions requiring client approval</label>
+        <textarea id="brief-questions-text" class="text-area" rows="6"></textarea>
+        <div class="print-only-value" data-print-for="brief-questions-text"></div>
+
+        <!-- Original Client Request Reference -->
+        <div style="margin-top: 10px; padding: 14px; border-radius: var(--radius-md); background: var(--color-surface-container-low); border: 1px solid var(--color-outline-variant);">
+          <span class="label-sm" style="display: block; color: var(--color-on-surface-variant); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">Original Client Request (Verbatim Reference)</span>
+          <p id="brief-original-quote" class="body-md" style="color: var(--color-on-surface); white-space: pre-wrap;"></p>
+        </div>
+      </section>
+
+    </article>
+
+    <!-- Right Sticky Sidebar: Deliverables Checklist, Prioritised Questions & Saved Projects -->
+    <aside id="brief-pane-sidebar" class="brief-sidebar" aria-label="Deliverables and client questions">
+
+      <!-- Deliverables Checklist -->
+      <section class="paper-card paper-card--compact paper-card--tinted" aria-labelledby="brief-checklist-heading">
+        <div style="border-bottom: 1px solid var(--color-outline-variant); padding-bottom: 10px; margin-bottom: 12px;">
+          <h2 id="brief-checklist-heading" class="title-lg">Deliverables Checklist</h2>
+          <p class="body-md" style="font-size: 13px;">Track confirmed commitments and pending confirmations.</p>
+        </div>
+        <ul id="brief-checklist" class="checklist"></ul>
+      </section>
+
+      <!-- Prioritised Client Questions Quick-Copy -->
+      <section class="paper-card paper-card--compact no-print" aria-labelledby="brief-q-panel-heading">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--color-outline-variant); padding-bottom: 10px; margin-bottom: 12px;">
+          <div>
+            <h2 id="brief-q-panel-heading" class="title-md">Client Questions</h2>
+            <p class="label-sm" style="color: var(--color-outline); font-weight: 500;">Copy individual or all</p>
+          </div>
+          <button type="button" id="sidebar-copy-all-q" class="btn btn-soft btn-sm">Copy All</button>
+        </div>
+        <div id="brief-questions-cards" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </section>
+
+      <!-- Saved Projects Switcher -->
+      <section class="paper-card paper-card--compact saved-projects-mini no-print" aria-labelledby="brief-saved-heading">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--color-outline-variant); padding-bottom: 10px; margin-bottom: 10px;">
+          <h2 id="brief-saved-heading" class="title-md">Saved Briefs</h2>
+          <a href="workspace.html" class="label-md" style="color: var(--color-primary);">+ New</a>
+        </div>
+        <div id="brief-saved-list" class="project-list"></div>
+      </section>
+
+    </aside>
+
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span class="body-md"><strong>BriefReady</strong> · Honest editable brief · Unresolved fields explicitly marked "To be confirmed".</span>
+      <div class="footer-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="workspace.html" class="nav-link">Back to Workspace</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="scripts/project-storage.js" defer></script>
+  <script src="scripts/request-analyzer.js" defer></script>
+  <script src="scripts/client-questions.js" defer></script>
+  <script src="scripts/navigation.js" defer></script>
+  <script src="scripts/brief-editor.js" defer></script>
+</body>
+</html>

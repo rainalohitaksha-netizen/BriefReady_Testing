@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BriefReady — Turn messy client messages into honest briefs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4338CA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3730A3',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EEF2FF',
+        'secondary': '#5A5893',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E4E0F3',
+        'on-secondary-container': '#161A2B',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'background': '#FAF8F3',
+        'on-background': '#161A2B',
+        'surface': '#FAF8F3',
+        'surface-dim': '#E8E4DA',
+        'surface-bright': '#FAF8F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F2EA',
+        'surface-container': '#EFECE2',
+        'surface-container-high': '#EAE6DA',
+        'surface-container-highest': '#E3DFD1',
+        'on-surface': '#161A2B',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#474B5E',
+        'outline': '#6E7285',
+        'outline-variant': '#DCD7CC',
+        'inverse-surface': '#161A2B',
+        'inverse-on-surface': '#FAF8F3',
+        'confirmed': '#15803D',
+        'on-confirmed': '#FFFFFF',
+        'confirmed-container': '#DCFCE7',
+        'on-confirmed-container': '#14532D',
+        'confirmed-tint': '#F0FDF4',
+        'unclear': '#B45309',
+        'on-unclear': '#FFFFFF',
+        'unclear-container': '#FEF3C7',
+        'on-unclear-container': '#78350F',
+        'unclear-tint': '#FFFBEB',
+        'missing': '#B91C1C',
+        'on-missing': '#FFFFFF',
+        'missing-container': '#FEE2E2',
+        'on-missing-container': '#7F1D1D',
+        'missing-tint': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '160ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Editorial Bar -->
+  <header class="border-b border-outline-variant bg-surface-container-lowest">
+    <div class="max-w-6xl mx-auto px-page-margin-mobile md:px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-lg">
+      <a href="LandingPaste.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm">
+        <span class="w-8 h-8 rounded-md bg-primary text-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_note</span>
+        </span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">BriefReady</span>
+      </a>
+      <nav aria-label="Workspace steps" class="hidden sm:flex items-center gap-gutter-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">1. Paste message</span>
+        <span class="text-outline-variant" aria-hidden="true">/</span>
+        <a href="../review-workspace/ReviewWorkspace.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">2. Review</a>
+        <span class="text-outline-variant" aria-hidden="true">/</span>
+        <a href="../editable-brief/EditableBrief.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">3. Brief</a>
+        <span class="text-outline-variant" aria-hidden="true">/</span>
+        <a href="../client-questions/ClientQuestions.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">4. Questions</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-page-margin-mobile md:px-page-margin py-section flex flex-col gap-section">
+
+    <!-- Hero -->
+    <section class="flex flex-col gap-gutter-md text-left">
+      <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+        Turn a messy client message into an honest project brief.
+      </h1>
+      <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+        Every line in your brief is traced directly to the client&#39;s words. Vague phrases are flagged, and missing details stay visible—never invented.
+      </p>
+    </section>
+
+    <!-- Paste Box Card -->
+    <section aria-labelledby="paste-box-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div>
+          <h2 id="paste-box-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Paste client request</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Email, Slack thread, or meeting notes</p>
+        </div>
+
+        <!-- State Preview Switcher for QA / Testing -->
+        <div class="flex items-center gap-gutter-xs" role="group" aria-label="Preview input states">
+          <button type="button" id="state-btn-default" class="px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">Empty</button>
+          <button type="button" id="state-btn-error" class="px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-label-sm hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">Error</button>
+          <button type="button" id="state-btn-loading" class="px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-label-sm hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">Loading</button>
+        </div>
+      </div>
+
+      <!-- Default / Input View -->
+      <div id="paste-input-container" class="flex flex-col gap-gutter-md">
+        <label for="client-message-input" class="sr-only">Client message</label>
+        <textarea id="client-message-input" rows="6" placeholder="Paste your client&#39;s message here, or click &#39;Try an example&#39; below..." aria-describedby="input-hint input-error" class="w-full rounded-md bg-surface text-on-surface placeholder-on-surface-variant border border-outline-variant p-gutter-lg font-body text-body-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary transition-colors duration-state-change ease-state-change resize-y"></textarea>
+
+        <!-- Empty / Hint State -->
+        <div id="input-hint" class="flex items-center justify-between gap-gutter-md text-on-surface-variant">
+          <span data-design-text-token="body-md" class="font-body text-body-md">Nothing is sent until you click Review request.</span>
+          <span id="char-count" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">0 characters</span>
+        </div>
+
+        <!-- Error State (Hidden by default) -->
+        <div id="input-error" role="alert" hidden class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-missing-tint border border-missing text-missing">
+          <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Message is empty</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Paste a client message or click &#34;Try an example&#34; so BriefReady can trace its requirements.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading State (Hidden by default) -->
+      <div id="paste-loading-container" hidden aria-live="polite" class="py-gutter-xl px-gutter-lg rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-primary animate-spin text-title-lg" aria-hidden="true">progress_activity</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Marking up client message...</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Matching confirmed phrases, flagging vague words, and listing missing project details.
+        </p>
+        <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+          <div class="h-3 w-3/4 rounded-sm bg-surface-dim animate-pulse"></div>
+          <div class="h-3 w-1/2 rounded-sm bg-surface-dim animate-pulse"></div>
+        </div>
+      </div>
+
+      <!-- Action Row -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+        <!-- COMPONENT: button-secondary -->
+        <button id="try-example-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">auto_fix_high</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Try an example</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <a id="review-request-btn" href="../review-workspace/ReviewWorkspace.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary border border-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Review request</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Proofreader Status Legend -->
+    <section aria-label="How BriefReady marks up requests" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+      <div class="p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-confirmed-tint text-confirmed border border-confirmed w-fit">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Confirmed</span>
+        </span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Directly stated in the client&#39;s message or answered later by the client.
+        </p>
+      </div>
+
+      <div class="p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-unclear-tint text-unclear border border-unclear w-fit">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">help</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Unclear</span>
+        </span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Vague words like &#34;modern&#34; or &#34;ASAP&#34; that need a specific definition before quoting.
+        </p>
+      </div>
+
+      <div class="p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-missing-tint text-missing border border-dashed border-missing w-fit">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle>
+          </svg>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Missing</span>
+        </span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Essential details like page count, budget, or copywriting that were never mentioned.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const SAMPLE_TEXT = "Hi, we need a modern website for our bakery with a contact form and photo gallery. We need it ASAP. We'll send the photos.";
+      const textarea = document.getElementById('client-message-input');
+      const charCount = document.getElementById('char-count');
+      const errorBox = document.getElementById('input-error');
+      const inputContainer = document.getElementById('paste-input-container');
+      const loadingContainer = document.getElementById('paste-loading-container');
+      const tryBtn = document.getElementById('try-example-btn');
+      const reviewBtn = document.getElementById('review-request-btn');
+
+      const btnEmpty = document.getElementById('state-btn-default');
+      const btnError = document.getElementById('state-btn-error');
+      const btnLoading = document.getElementById('state-btn-loading');
+
+      function updateCharCount() {
+        const len = textarea.value.length;
+        charCount.textContent = len + (len === 1 ? ' character' : ' characters');
+      }
+
+      function setVisualState(state) {
+        inputContainer.hidden = state === 'loading';
+        loadingContainer.hidden = state !== 'loading';
+        errorBox.hidden = state !== 'error';
+        textarea.setAttribute('aria-invalid', state === 'error' ? 'true' : 'false');
+        if (state === 'error') {
+          textarea.classList.add('border-missing', 'bg-missing-tint');
+          textarea.classList.remove('border-outline-variant', 'bg-surface');
+        } else {
+          textarea.classList.remove('border-missing', 'bg-missing-tint');
+          textarea.classList.add('border-outline-variant', 'bg-surface');
+        }
+      }
+
+      textarea.addEventListener('input', function () {
+        updateCharCount();
+        if (textarea.value.trim().length > 0) {
+          setVisualState('default');
+        }
+      });
+
+      tryBtn.addEventListener('click', function () {
+        textarea.value = SAMPLE_TEXT;
+        updateCharCount();
+        setVisualState('default');
+        textarea.focus();
+      });
+
+      reviewBtn.addEventListener('click', function (e) {
+        const val = textarea.value.trim();
+        if (!val) {
+          e.preventDefault();
+          setVisualState('error');
+          textarea.focus();
+          return;
+        }
+        try {
+          sessionStorage.setItem('briefready_message', val);
+        } catch (err) {}
+      });
+
+      btnEmpty.addEventListener('click', function () {
+        textarea.value = '';
+        updateCharCount();
+        setVisualState('default');
+      });
+      btnError.addEventListener('click', function () {
+        textarea.value = '';
+        updateCharCount();
+        setVisualState('error');
+      });
+      btnLoading.addEventListener('click', function () {
+        setVisualState('loading');
+      });
+
+      updateCharCount();
+    })();
+  </script>
+
+
+</body></html>

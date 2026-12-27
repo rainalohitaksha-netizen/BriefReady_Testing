@@ -1,0 +1,693 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Workspace — BriefReady</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4338CA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3730A3',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EEF2FF',
+        'secondary': '#5A5893',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E4E0F3',
+        'on-secondary-container': '#161A2B',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'background': '#FAF8F3',
+        'on-background': '#161A2B',
+        'surface': '#FAF8F3',
+        'surface-dim': '#E8E4DA',
+        'surface-bright': '#FAF8F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F2EA',
+        'surface-container': '#EFECE2',
+        'surface-container-high': '#EAE6DA',
+        'surface-container-highest': '#E3DFD1',
+        'on-surface': '#161A2B',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#474B5E',
+        'outline': '#6E7285',
+        'outline-variant': '#DCD7CC',
+        'inverse-surface': '#161A2B',
+        'inverse-on-surface': '#FAF8F3',
+        'confirmed': '#15803D',
+        'on-confirmed': '#FFFFFF',
+        'confirmed-container': '#DCFCE7',
+        'on-confirmed-container': '#14532D',
+        'confirmed-tint': '#F0FDF4',
+        'unclear': '#B45309',
+        'on-unclear': '#FFFFFF',
+        'unclear-container': '#FEF3C7',
+        'on-unclear-container': '#78350F',
+        'unclear-tint': '#FFFBEB',
+        'missing': '#B91C1C',
+        'on-missing': '#FFFFFF',
+        'missing-container': '#FEE2E2',
+        'on-missing-container': '#7F1D1D',
+        'missing-tint': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '160ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Bar: Project Name, Step Indicator (Paste, Review, Brief, Questions), and Segmented Readiness Bar -->
+  <header class="border-b border-outline-variant bg-surface-container-lowest sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <!-- Left: Brand + Project Name -->
+      <div class="flex items-center gap-gutter-md">
+        <a href="../landing-paste/LandingPaste.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm">
+          <span class="w-8 h-8 rounded-md bg-primary text-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_note</span>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">BriefReady</span>
+        </a>
+        <span class="text-outline-variant hidden sm:inline" aria-hidden="true">/</span>
+        <span data-design-text-token="title-md" class="hidden sm:inline font-title text-title-md text-on-surface">Bakery Website</span>
+      </div>
+
+      <!-- Center: Step Indicator (Paste, Review, Brief, Questions) -->
+      <nav aria-label="Brief steps" class="flex flex-wrap items-center gap-gutter-xs sm:gap-gutter-sm">
+        <a href="../landing-paste/LandingPaste.html" class="inline-flex items-center gap-gutter-xs px-gutter-xs sm:px-gutter-sm py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-5 h-5 rounded-full bg-confirmed-tint text-confirmed inline-flex items-center justify-center text-label-sm">1</span>
+          <span data-design-text-token="label-md">Paste</span>
+        </a>
+        <span class="text-outline-variant" aria-hidden="true">›</span>
+        <a href="ReviewWorkspace.html" aria-current="step" class="inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-xs rounded-md bg-primary-tint text-primary border border-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-5 h-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center text-label-sm">2</span>
+          <span data-design-text-token="label-md">Review</span>
+        </a>
+        <span class="text-outline-variant" aria-hidden="true">›</span>
+        <a href="../editable-brief/EditableBrief.html" class="inline-flex items-center gap-gutter-xs px-gutter-xs sm:px-gutter-sm py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-5 h-5 rounded-full bg-surface-container text-on-surface-variant inline-flex items-center justify-center text-label-sm">3</span>
+          <span data-design-text-token="label-md">Brief</span>
+        </a>
+        <span class="text-outline-variant" aria-hidden="true">›</span>
+        <a href="../client-questions/ClientQuestions.html" class="inline-flex items-center gap-gutter-xs px-gutter-xs sm:px-gutter-sm py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-5 h-5 rounded-full bg-surface-container text-on-surface-variant inline-flex items-center justify-center text-label-sm">4</span>
+          <span data-design-text-token="label-md">Questions</span>
+        </a>
+      </nav>
+
+      <!-- Right: Segmented Readiness Bar with Counts -->
+      <div class="flex flex-wrap items-center gap-gutter-md" role="status" aria-live="polite">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-confirmed-tint text-confirmed border border-confirmed tabular-nums">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm"><span id="count-confirmed">3</span> Confirmed</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-unclear-tint text-unclear border border-unclear tabular-nums">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">help</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm"><span id="count-unclear">2</span> Unclear</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-missing-tint text-missing border border-dashed border-missing tabular-nums">
+            <svg class="w-3 h-3 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm"><span id="count-missing">4</span> Missing</span>
+          </span>
+        </div>
+        <div class="hidden xl:flex items-center gap-gutter-sm">
+          <div class="w-28 h-2 rounded-full bg-surface-container-highest overflow-hidden flex" aria-hidden="true">
+            <div id="bar-confirmed" class="bg-confirmed h-full" style="width: 33%"></div>
+            <div id="bar-unclear" class="bg-unclear h-full" style="width: 22%"></div>
+            <div id="bar-missing" class="bg-missing h-full" style="width: 45%"></div>
+          </div>
+          <span id="readiness-pct" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">33%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <!-- Mobile Pane Tabs -->
+    <div class="md:hidden" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+      <div role="tablist" aria-label="Review panes" class="grid grid-cols-2 p-gutter-xs rounded-md bg-surface-container border border-outline-variant">
+        <button role="tab" id="mobile-tab-message" aria-selected="true" aria-controls="pane-message" tabindex="0" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+          <span data-design-text-token="label-md">Original message</span>
+        </button>
+        <button role="tab" id="mobile-tab-cards" aria-selected="false" aria-controls="pane-cards" tabindex="-1" class="px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+          <span data-design-text-token="label-md">Status cards (9)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Split Grid (Left 40% / Right 60%) with SVG Evidence Trace Overlay -->
+    <div id="workspace-split" class="relative grid grid-cols-1 md:grid-cols-5 gap-gutter-xl items-start">
+
+      <!-- SVG Connector Layer (Desktop only) -->
+      <svg id="evidence-svg" class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-10" aria-hidden="true">
+        <path id="evidence-line" d fill="none" stroke="#4338CA" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"></path>
+        <circle id="evidence-dot-start" cx="0" cy="0" r="4" fill="#4338CA" opacity="0"></circle>
+        <circle id="evidence-dot-end" cx="0" cy="0" r="4" fill="#4338CA" opacity="0"></circle>
+      </svg>
+
+      <!-- Left 40%: Original Message + Open "ASAP" Popover -->
+      <section id="pane-message" aria-labelledby="message-heading" class="md:col-span-2 md:sticky md:top-20 flex flex-col gap-gutter-md">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg relative">
+          <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div>
+              <h1 id="message-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Original message</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Click highlighted phrases to trace or inspect.</p>
+            </div>
+          </div>
+
+          <!-- Annotated Client Message -->
+          <blockquote class="font-body text-body-lg text-on-surface leading-relaxed">
+            &#34;Hi, we need a
+            <button type="button" id="lens-trigger-modern" data-trace-id="trace-visual" aria-expanded="false" aria-controls="vague-lens-popover" class="inline px-gutter-xs py-0.5 rounded-sm bg-unclear-tint text-unclear border-b-2 border-unclear font-medium hover:bg-unclear-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">modern</button>
+            <button type="button" id="phrase-goal" data-trace-id="trace-goal" class="inline px-gutter-xs py-0.5 rounded-sm bg-confirmed-tint text-on-surface border-b-2 border-confirmed hover:bg-confirmed-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">website for our bakery</button>
+            with a
+            <button type="button" id="phrase-features" data-trace-id="trace-features" class="inline px-gutter-xs py-0.5 rounded-sm bg-confirmed-tint text-on-surface border-b-2 border-confirmed hover:bg-confirmed-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">contact form and photo gallery</button>.
+            We need it
+            <button type="button" id="lens-trigger-asap" data-trace-id="trace-timeline" aria-expanded="true" aria-controls="vague-lens-popover" class="inline px-gutter-xs py-0.5 rounded-sm bg-unclear-container text-unclear border-b-2 border-primary font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">ASAP</button>.
+            <button type="button" id="phrase-assets" data-trace-id="trace-assets" class="inline px-gutter-xs py-0.5 rounded-sm bg-confirmed-tint text-on-surface border-b-2 border-confirmed hover:bg-confirmed-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">We&#39;ll send the photos</button>.&#34;
+          </blockquote>
+
+          <!-- Open Vague Word Lens Popover (Default: ASAP) -->
+          <div id="vague-lens-popover" role="dialog" aria-labelledby="lens-title" class="rounded-lg bg-surface-container-low border border-primary p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-unclear text-title-lg shrink-0" aria-hidden="true">search</span>
+                <span id="lens-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Vague Word Lens: &#34;<span id="lens-word">ASAP</span>&#34;</span>
+              </div>
+              <button type="button" id="lens-close-btn" aria-label="Close Vague Word Lens" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+            <p id="lens-reason" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              &#34;ASAP&#34; gives no calendar date or milestone. One client means 2 weeks; another means 2 months.
+            </p>
+            <div class="p-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Ready question for client</span>
+              <p id="lens-question" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                &#34;What target launch date are you aiming for, and is there an opening or event tied to it?&#34;
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Click &#34;modern&#34; or &#34;ASAP&#34; to switch</span>
+              <button type="button" id="lens-copy-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                <span id="lens-copy-label">Copy question</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right 60%: Filter Chips & Grouped Cards -->
+      <section id="pane-cards" aria-labelledby="cards-heading" class="hidden md:flex md:col-span-3 flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 id="cards-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Extracted brief items</h2>
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter status cards">
+            <button type="button" data-filter="all" class="filter-btn px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">All (9)</button>
+            <button type="button" data-filter="confirmed" class="filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Confirmed</button>
+            <button type="button" data-filter="unclear" class="filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Unclear</button>
+            <button type="button" data-filter="missing" class="filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Missing</button>
+          </div>
+        </div>
+
+        <div id="status-cards-list" class="flex flex-col gap-gutter-xl">
+
+          <!-- Group 1: Deliverables -->
+          <div class="card-group flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Deliverables</h3>
+            <div class="flex flex-col gap-gutter-md">
+              <article tabindex="0" data-card-id="goal" data-status="confirmed" data-trace-target="phrase-goal" class="status-card bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bakery website</h4>
+                  <span class="status-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-confirmed-tint text-confirmed border border-confirmed">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Confirmed</span>
+                  </span>
+                </header>
+                <p class="card-summary font-body text-body-md text-on-surface">Website for the client&#39;s bakery.</p>
+                <p class="font-body text-body-md text-on-surface-variant">Source: &#34;website for our bakery&#34;</p>
+                <div class="gap-closer flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <input type="text" placeholder="Add client answer or note..." aria-label="Add client answer for bakery website" class="gap-input flex-1 px-gutter-md py-gutter-xs rounded-md bg-surface text-on-surface placeholder-on-surface-variant border border-outline-variant font-body text-body-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+                  <button type="button" class="gap-save-btn px-gutter-md py-gutter-xs rounded-md bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer shrink-0">Add client answer</button>
+                </div>
+              </article>
+
+              <article tabindex="0" data-card-id="pages" data-status="missing" class="status-card bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Page count &amp; structure</h4>
+                  <span class="status-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-missing-tint text-missing border border-dashed border-missing">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle></svg>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Missing</span>
+                  </span>
+                </header>
+                <p class="card-summary font-body text-body-md text-on-surface">Total page count and sitemap not mentioned.</p>
+                <p class="font-body text-body-md text-on-surface-variant">Source: Not mentioned in message</p>
+                <div class="gap-closer flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <input type="text" placeholder="Type client&#39;s answer (e.g., Home, Menu, Gallery, Contact)..." aria-label="Add client answer for page count" class="gap-input flex-1 px-gutter-md py-gutter-xs rounded-md bg-surface text-on-surface placeholder-on-surface-variant border border-outline-variant font-body text-body-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+                  <button type="button" class="gap-save-btn px-gutter-md py-gutter-xs rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer shrink-0">Add client answer</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Group 2: Features -->
+          <div class="card-group flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Features</h3>
+            <div class="flex flex-col gap-gutter-md">
+              <article tabindex="0" data-card-id="features" data-status="confirmed" data-trace-target="phrase-features" class="status-card bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Contact form &amp; photo gallery</h4>
+                  <span class="status-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-confirmed-tint text-confirmed border border-confirmed">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Confirmed</span>
+                  </span>
+                </header>
+                <p class="card-summary font-body text-body-md text-on-surface">Includes a contact form and a photo gallery.</p>
+                <p class="font-body text-body-md text-on-surface-variant">Source: &#34;contact form and photo gallery&#34;</p>
+                <div class="gap-closer flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <input type="text" placeholder="Add client answer or note..." aria-label="Add client answer for features" class="gap-input flex-1 px-gutter-md py-gutter-xs rounded-md bg-surface text-on-surface placeholder-on-surface-variant border border-outline-variant font-body text-body-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+                  <button type="button" class="gap-save-btn px-gutter-md py-gutter-xs rounded-md bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer shrink-0">Add client answer</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Group 3: Constraints -->
+          <div class="card-group flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Constraints</h3>
+            <div class="flex flex-col gap-gutter-md">
+              <article tabindex="0" data-card-id="visual" data-status="unclear" data-trace-target="lens-trigger-modern" class="status-card bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Visual direction</h4>
+                  <span class="status-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-unclear-tint text-unclear border border-unclear">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">help</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Unclear</span>
+                  </span>
+                </header>
+                <p class="card-summary font-body text-body-md text-on-surface">Subjective style term with no reference sites or brand colors.</p>
+                <p class="font-body text-body-md text-on-surface-variant">Source: &#34;modern&#34;</p>
+                <div class="gap-closer flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <input type="text" placeholder="Type client&#39;s answer (e.g., Warm editorial like Tartine)..." aria-label="Add client answer for visual direction" class="gap-input flex-1 px-gutter-md py-gutter-xs rounded-md bg-surface text-on-surface placeholder-on-surface-variant border border-outline-variant font-body text-body-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+                  <button type="button" class="gap-save-btn px-gutter-md py-gutter-xs rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer shrink-0">Add client answer</button>
+                </div>
+              </article>
+
+              <article tabindex="0" data-card-id="budget" data-status="missing" class="status-card bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Budget range</h4>
+                  <span class="status-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-missing-tint text-missing border border-dashed border-missing">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle></svg>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Missing</span>
+                  </span>
+                </header>
+                <p class="card-summary font-body text-body-md text-on-surface">No budget range or ceiling mentioned.</p>
+                <p class="font-body text-body-md text-on-surface-variant">Source: Not mentioned in message</p>
+                <div class="gap-closer flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <input type="text" placeholder="Type client&#39;s answer (e.g., $3,000–$4,500)..." aria-label="Add client answer for budget" class="gap-input flex-1 px-gutter-md py-gutter-xs rounded-md bg-surface text-on-surface placeholder-on-surface-variant border border-outline-variant font-body text-body-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+                  <button type="button" class="gap-save-btn px-gutter-md py-gutter-xs rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer shrink-0">Add client answer</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Group 4: Dates (Contains Selected Card linked to ASAP) -->
+          <div class="card-group flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Dates</h3>
+            <div class="flex flex-col gap-gutter-md">
+              <article tabindex="0" data-card-id="timeline" data-status="unclear" data-trace-target="lens-trigger-asap" class="status-card bg-primary-tint border-2 border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Target launch date</h4>
+                  <span class="status-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-unclear-tint text-unclear border border-unclear">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">help</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Unclear</span>
+                  </span>
+                </header>
+                <p class="card-summary font-body text-body-md text-on-surface">No calendar date or external deadline specified.</p>
+                <p class="font-body text-body-md text-primary font-medium">Source: &#34;We need it ASAP.&#34;</p>
+                <div class="gap-closer flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <input type="text" placeholder="Type client&#39;s answer (e.g., May 15 before summer menu)..." aria-label="Add client answer for launch date" class="gap-input flex-1 px-gutter-md py-gutter-xs rounded-md bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant font-body text-body-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+                  <button type="button" class="gap-save-btn px-gutter-md py-gutter-xs rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer shrink-0">Add client answer</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Group 5: Responsibilities -->
+          <div class="card-group flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Responsibilities</h3>
+            <div class="flex flex-col gap-gutter-md">
+              <article tabindex="0" data-card-id="assets" data-status="confirmed" data-trace-target="phrase-assets" class="status-card bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bakery photography</h4>
+                  <span class="status-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-confirmed-tint text-confirmed border border-confirmed">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Confirmed</span>
+                  </span>
+                </header>
+                <p class="card-summary font-body text-body-md text-on-surface">Client will supply photos (delivery date not stated).</p>
+                <p class="font-body text-body-md text-on-surface-variant">Source: &#34;We&#39;ll send the photos&#34;</p>
+                <div class="gap-closer flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <input type="text" placeholder="Add client answer or note..." aria-label="Add client answer for photography" class="gap-input flex-1 px-gutter-md py-gutter-xs rounded-md bg-surface text-on-surface placeholder-on-surface-variant border border-outline-variant font-body text-body-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+                  <button type="button" class="gap-save-btn px-gutter-md py-gutter-xs rounded-md bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer shrink-0">Add client answer</button>
+                </div>
+              </article>
+
+              <article tabindex="0" data-card-id="copy" data-status="missing" class="status-card bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Written copy &amp; menu text</h4>
+                  <span class="status-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-missing-tint text-missing border border-dashed border-missing">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle></svg>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Missing</span>
+                  </span>
+                </header>
+                <p class="card-summary font-body text-body-md text-on-surface">Not mentioned who writes page copy, hours, or story.</p>
+                <p class="font-body text-body-md text-on-surface-variant">Source: Not mentioned in message</p>
+                <div class="gap-closer flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <input type="text" placeholder="Type client&#39;s answer..." aria-label="Add client answer for written copy" class="gap-input flex-1 px-gutter-md py-gutter-xs rounded-md bg-surface text-on-surface placeholder-on-surface-variant border border-outline-variant font-body text-body-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+                  <button type="button" class="gap-save-btn px-gutter-md py-gutter-xs rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer shrink-0">Add client answer</button>
+                </div>
+              </article>
+
+              <article tabindex="0" data-card-id="hosting" data-status="missing" class="status-card bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Domain &amp; hosting</h4>
+                  <span class="status-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-missing-tint text-missing border border-dashed border-missing">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle></svg>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Missing</span>
+                  </span>
+                </header>
+                <p class="card-summary font-body text-body-md text-on-surface">Not mentioned if domain or hosting already exists.</p>
+                <p class="font-body text-body-md text-on-surface-variant">Source: Not mentioned in message</p>
+                <div class="gap-closer flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <input type="text" placeholder="Type client&#39;s answer..." aria-label="Add client answer for domain and hosting" class="gap-input flex-1 px-gutter-md py-gutter-xs rounded-md bg-surface text-on-surface placeholder-on-surface-variant border border-outline-variant font-body text-body-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+                  <button type="button" class="gap-save-btn px-gutter-md py-gutter-xs rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer shrink-0">Add client answer</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // Mobile Tabs
+      const tabMsg = document.getElementById('mobile-tab-message');
+      const tabCards = document.getElementById('mobile-tab-cards');
+      const paneMsg = document.getElementById('pane-message');
+      const paneCards = document.getElementById('pane-cards');
+
+      function setMobileTab(active) {
+        const isMsg = active === 'message';
+        tabMsg.setAttribute('aria-selected', isMsg ? 'true' : 'false');
+        tabMsg.tabIndex = isMsg ? 0 : -1;
+        tabCards.setAttribute('aria-selected', isMsg ? 'false' : 'true');
+        tabCards.tabIndex = isMsg ? -1 : 0;
+
+        if (isMsg) {
+          tabMsg.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          tabMsg.classList.remove('text-on-surface-variant');
+          tabCards.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          tabCards.classList.add('text-on-surface-variant');
+          paneMsg.classList.remove('hidden');
+          paneCards.classList.add('hidden');
+        } else {
+          tabCards.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          tabCards.classList.remove('text-on-surface-variant');
+          tabMsg.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          tabMsg.classList.add('text-on-surface-variant');
+          paneCards.classList.remove('hidden');
+          paneCards.classList.add('flex');
+          paneMsg.classList.add('hidden');
+        }
+      }
+
+      tabMsg.addEventListener('click', function () { setMobileTab('message'); });
+      tabCards.addEventListener('click', function () { setMobileTab('cards'); });
+
+      // Vague Word Lens
+      const lensData = {
+        modern: {
+          word: 'modern',
+          reason: '"Modern" can mean minimalist editorial, warm rustic, or bold high-contrast. Without 2–3 reference sites, visual direction is a guess.',
+          question: '"Can you share 2–3 websites whose look and feel you like for the bakery?"'
+        },
+        asap: {
+          word: 'ASAP',
+          reason: '"ASAP" gives no calendar date or milestone. One client means 2 weeks; another means 2 months.',
+          question: '"What target launch date are you aiming for, and is there an opening or event tied to it?"'
+        }
+      };
+
+      const lensPopover = document.getElementById('vague-lens-popover');
+      const lensWordEl = document.getElementById('lens-word');
+      const lensReasonEl = document.getElementById('lens-reason');
+      const lensQuestionEl = document.getElementById('lens-question');
+      const lensCloseBtn = document.getElementById('lens-close-btn');
+      const lensCopyBtn = document.getElementById('lens-copy-btn');
+      const lensCopyLabel = document.getElementById('lens-copy-label');
+      const triggerModern = document.getElementById('lens-trigger-modern');
+      const triggerAsap = document.getElementById('lens-trigger-asap');
+
+      function openLens(key) {
+        const d = lensData[key];
+        lensWordEl.textContent = d.word;
+        lensReasonEl.textContent = d.reason;
+        lensQuestionEl.textContent = d.question;
+        lensPopover.hidden = false;
+        triggerModern.setAttribute('aria-expanded', key === 'modern' ? 'true' : 'false');
+        triggerAsap.setAttribute('aria-expanded', key === 'asap' ? 'true' : 'false');
+        lensCopyLabel.textContent = 'Copy question';
+      }
+
+      triggerModern.addEventListener('click', function () { openLens('modern'); });
+      triggerAsap.addEventListener('click', function () { openLens('asap'); });
+      lensCloseBtn.addEventListener('click', function () {
+        lensPopover.hidden = true;
+        triggerModern.setAttribute('aria-expanded', 'false');
+        triggerAsap.setAttribute('aria-expanded', 'false');
+      });
+      lensCopyBtn.addEventListener('click', function () {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(lensQuestionEl.textContent).catch(function () {});
+        }
+        lensCopyLabel.textContent = 'Copied';
+      });
+
+      // Evidence Trace SVG Line
+      const splitEl = document.getElementById('workspace-split');
+      const svgLine = document.getElementById('evidence-line');
+      const dotStart = document.getElementById('evidence-dot-start');
+      const dotEnd = document.getElementById('evidence-dot-end');
+      const cards = document.querySelectorAll('.status-card');
+
+      function drawTrace(sourceEl, targetEl) {
+        if (!sourceEl || !targetEl || window.innerWidth < 768) {
+          svgLine.setAttribute('d', '');
+          dotStart.setAttribute('opacity', '0');
+          dotEnd.setAttribute('opacity', '0');
+          return;
+        }
+        const containerRect = splitEl.getBoundingClientRect();
+        const sRect = sourceEl.getBoundingClientRect();
+        const tRect = targetEl.getBoundingClientRect();
+
+        const x1 = sRect.right - containerRect.left;
+        const y1 = sRect.top + sRect.height / 2 - containerRect.top;
+        const x2 = tRect.left - containerRect.left;
+        const y2 = tRect.top + Math.min(36, tRect.height / 2) - containerRect.top;
+        const midX = (x1 + x2) / 2;
+
+        svgLine.setAttribute('d', `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`);
+        dotStart.setAttribute('cx', x1);
+        dotStart.setAttribute('cy', y1);
+        dotStart.setAttribute('opacity', '1');
+        dotEnd.setAttribute('cx', x2);
+        dotEnd.setAttribute('cy', y2);
+        dotEnd.setAttribute('opacity', '1');
+      }
+
+      function highlightCard(card) {
+        cards.forEach(function (c) {
+          c.classList.remove('border-2', 'border-primary', 'bg-primary-tint');
+          c.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest');
+        });
+        card.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest');
+        card.classList.add('border-2', 'border-primary', 'bg-primary-tint');
+        const targetId = card.getAttribute('data-trace-target');
+        const sourceEl = targetId ? document.getElementById(targetId) : null;
+        drawTrace(sourceEl, card);
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('mouseenter', function () { highlightCard(card); });
+        card.addEventListener('focus', function () { highlightCard(card); });
+        card.addEventListener('click', function () { highlightCard(card); });
+      });
+
+      document.querySelectorAll('[data-trace-id]').forEach(function (phrase) {
+        phrase.addEventListener('mouseenter', function () {
+          const matching = document.querySelector(`[data-trace-target="${phrase.id}"]`);
+          if (matching) highlightCard(matching);
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        const active = document.querySelector('.status-card.border-primary');
+        if (active) highlightCard(active);
+      });
+
+      // Draw initial trace on load: link selected "Target launch date" card to "ASAP"
+      setTimeout(function () {
+        const asapCard = document.querySelector('[data-card-id="timeline"]');
+        if (asapCard) highlightCard(asapCard);
+      }, 100);
+
+      // Readiness Counts & Close the Gap
+      function updateReadiness() {
+        let confirmed = 0, unclear = 0, missing = 0;
+        cards.forEach(function (c) {
+          const st = c.getAttribute('data-status');
+          if (st === 'confirmed') confirmed++;
+          else if (st === 'unclear') unclear++;
+          else if (st === 'missing') missing++;
+        });
+        const total = confirmed + unclear + missing;
+        document.getElementById('count-confirmed').textContent = confirmed;
+        document.getElementById('count-unclear').textContent = unclear;
+        document.getElementById('count-missing').textContent = missing;
+        document.getElementById('bar-confirmed').style.width = Math.round((confirmed / total) * 100) + '%';
+        document.getElementById('bar-unclear').style.width = Math.round((unclear / total) * 100) + '%';
+        document.getElementById('bar-missing').style.width = Math.round((missing / total) * 100) + '%';
+        document.getElementById('readiness-pct').textContent = Math.round((confirmed / total) * 100) + '% ready';
+      }
+
+      document.querySelectorAll('.gap-save-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('.status-card');
+          const input = card.querySelector('.gap-input');
+          const val = input.value.trim();
+          if (!val) {
+            input.focus();
+            return;
+          }
+          card.setAttribute('data-status', 'confirmed');
+          const badge = card.querySelector('.status-badge');
+          badge.className = 'status-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-confirmed-tint text-confirmed border border-confirmed';
+          badge.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span><span data-design-text-token="label-md" class="font-label text-label-md">Confirmed</span>';
+
+          const summary = card.querySelector('.card-summary');
+          summary.textContent = val;
+
+          const closer = card.querySelector('.gap-closer');
+          closer.outerHTML = '<footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-primary-tint text-primary border border-outline-variant">Client answer</span></footer>';
+
+          try {
+            const saved = JSON.parse(sessionStorage.getItem('briefready_answers') || '{}');
+            saved[card.getAttribute('data-card-id')] = val;
+            sessionStorage.setItem('briefready_answers', JSON.stringify(saved));
+          } catch (e) {}
+
+          updateReadiness();
+        });
+      });
+
+      // Filter buttons
+      document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant');
+
+          cards.forEach(function (card) {
+            if (filter === 'all' || card.getAttribute('data-status') === filter) {
+              card.hidden = false;
+            } else {
+              card.hidden = true;
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

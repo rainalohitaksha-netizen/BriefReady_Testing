@@ -1,0 +1,263 @@
+/* ==========================================================================
+   BriefReady — Subtle 3D Perspective, Floating Documents & Micro-Animations
+   Editorial, lightweight, and fully respectful of prefers-reduced-motion
+   ========================================================================== */
+
+/* 3D Hero Stage */
+.hero-3d-stage {
+  perspective: 1200px;
+  position: relative;
+  padding: 14px 8px 24px;
+}
+
+/* Layered floating sheet behind the main hero card */
+.hero-depth-sheet {
+  position: absolute;
+  inset: 24px 18px 8px 18px;
+  background-color: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  transform: rotate(-1.5deg) translateY(8px);
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 360ms var(--ease-spring);
+}
+
+.hero-3d-stage:hover .hero-depth-sheet {
+  transform: rotate(-2.2deg) translateY(12px);
+}
+
+/* Primary 3D Floating Proofreader Document */
+.hero-doc-card {
+  position: relative;
+  z-index: 2;
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-3d);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 1.5deg)) rotateY(var(--tilt-y, -2.5deg));
+  transition: transform 280ms var(--ease-out), box-shadow 280ms var(--ease-out);
+  animation: gentleFloat 7s ease-in-out infinite;
+}
+
+.hero-3d-stage:hover .hero-doc-card {
+  animation-play-state: paused;
+  box-shadow: 0 22px 48px -12px rgba(22, 26, 43, 0.16), 0 4px 10px rgba(22, 26, 43, 0.06);
+}
+
+/* Subtle floating badge chip anchored to the hero visual */
+.hero-floating-tag {
+  position: absolute;
+  right: 22px;
+  bottom: 0;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-primary);
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+  transform: translateZ(24px);
+  animation: tagFloat 5.5s ease-in-out infinite;
+}
+
+/* Subtle Ambient Background Drift (lightweight, editorial) */
+.ambient-paper-glow {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(67, 56, 202, 0.065) 0%, rgba(250, 248, 243, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: ambientDrift 14s ease-in-out infinite alternate;
+}
+
+/* 3D Interactive Lift for Feature & Step Cards */
+.card-3d-hover {
+  transition: transform 220ms var(--ease-spring),
+              box-shadow 220ms var(--ease-out),
+              border-color 180ms var(--ease-out);
+  will-change: transform;
+}
+
+.card-3d-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(67, 56, 202, 0.42);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-spring);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 70ms; }
+.reveal-delay-2 { transition-delay: 140ms; }
+.reveal-delay-3 { transition-delay: 210ms; }
+
+/* Staggered Analysis Results Entrance */
+.stagger-in {
+  animation: cardRise 300ms var(--ease-spring) both;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+/* Phrase Highlight Sweep */
+.phrase-sweep {
+  animation: phraseSweep 320ms var(--ease-out) both;
+  animation-delay: var(--sweep-delay, 0ms);
+}
+
+/* Analysis Loading Bar */
+.loading-bar-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  animation: loadingSweep 620ms var(--ease-out) forwards;
+}
+
+/* Evidence Connector Line Draw */
+.trace-path-animated {
+  stroke-dasharray: 5 4;
+  animation: dashFlow 18s linear infinite;
+}
+
+/* Popover Surface Enter */
+.surface-enter {
+  animation: surfaceEnter 180ms var(--ease-out) both;
+}
+
+/* Keyframes */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: rotateX(var(--tilt-x, 1.5deg)) rotateY(var(--tilt-y, -2.5deg)) translateY(0px);
+  }
+  50% {
+    transform: rotateX(var(--tilt-x, 1.5deg)) rotateY(var(--tilt-y, -2.5deg)) translateY(-6px);
+  }
+}
+
+@keyframes tagFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ambientDrift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-24px, 18px) scale(1.06);
+  }
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes phraseSweep {
+  from {
+    opacity: 0.2;
+    filter: brightness(0.96);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+@keyframes surfaceEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes loadingSweep {
+  0% { width: 12%; }
+  65% { width: 82%; }
+  100% { width: 100%; }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -180;
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spinIcon {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-icon {
+  animation: spinIcon 1s linear infinite;
+}
+
+/* Reduced Motion Accessibility Guard */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-doc-card {
+    transform: none !important;
+  }
+}

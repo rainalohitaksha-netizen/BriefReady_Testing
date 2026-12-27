@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BriefReady Workspace — Paste a client request, inspect confirmed, unclear, and missing requirements with verbatim evidence quotes, and generate client questions.">
+  <title>Workspace &amp; Request Analyser — BriefReady</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/colors-and-fonts.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body data-page="workspace">
+
+  <!-- Shared Workspace Header -->
+  <header class="site-header">
+    <div class="container header-inner" style="flex-wrap: wrap;">
+      <!-- Brand + Active Project Name -->
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" aria-label="BriefReady Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+          </span>
+          <span class="brand-name">BriefReady</span>
+        </a>
+        <span class="header-divider" aria-hidden="true">/</span>
+        <span id="header-project-name" class="header-project-name">New Project</span>
+      </div>
+
+      <!-- Segmented View Toggle Bar -->
+      <nav class="nav-toggle-bar nav-toggle-bar--app" id="workspace-nav-toggle" aria-label="Workspace section toggle">
+        <button type="button" class="nav-toggle-item is-active" id="step-paste" data-jump-step="paste">
+          <i data-lucide="clipboard-paste" class="icon-sm" aria-hidden="true"></i>
+          <span>Request</span>
+        </button>
+        <button type="button" class="nav-toggle-item" id="step-review" data-jump-step="review">
+          <i data-lucide="scan-search" class="icon-sm" aria-hidden="true"></i>
+          <span>Analysis</span>
+        </button>
+        <button type="button" class="nav-toggle-item" id="step-questions" data-jump-step="questions">
+          <i data-lucide="message-square-text" class="icon-sm" aria-hidden="true"></i>
+          <span>Questions</span>
+        </button>
+        <a href="brief.html" class="nav-toggle-item" id="step-brief">
+          <i data-lucide="file-edit" class="icon-sm" aria-hidden="true"></i>
+          <span>Brief</span>
+        </a>
+      </nav>
+
+      <!-- Live Segmented Readiness Bar -->
+      <div class="readiness-cluster" id="header-readiness" role="status" aria-live="polite" hidden>
+        <div class="readiness-pills">
+          <span class="status-pill status-pill--confirmed">
+            <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+            <span><span id="count-confirmed">0</span> Confirmed</span>
+          </span>
+          <span class="status-pill status-pill--unclear">
+            <i data-lucide="help-circle" class="icon-sm" aria-hidden="true"></i>
+            <span><span id="count-unclear">0</span> Unclear</span>
+          </span>
+          <span class="status-pill status-pill--missing">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle></svg>
+            <span><span id="count-missing">0</span> Missing</span>
+          </span>
+        </div>
+        <div class="readiness-meter">
+          <div class="readiness-track" aria-hidden="true">
+            <div id="bar-confirmed" class="readiness-seg readiness-seg--confirmed" style="width: 0%;"></div>
+            <div id="bar-unclear" class="readiness-seg readiness-seg--unclear" style="width: 0%;"></div>
+            <div id="bar-missing" class="readiness-seg readiness-seg--missing" style="width: 0%;"></div>
+          </div>
+          <span id="readiness-pct" class="label-sm tabular-nums" style="color: var(--color-on-surface-variant);">0%</span>
+        </div>
+      </div>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+        <i data-lucide="menu" class="icon-md" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="workspace.html" class="nav-link active">Workspace &amp; Analyser</a>
+      <a href="brief.html" class="nav-link">Editable Brief</a>
+    </nav>
+  </header>
+
+  <main class="container workspace-shell">
+
+    <!-- Left Sidebar: Recent Projects & Status Legend -->
+    <aside class="workspace-sidebar" aria-label="Workspace sidebar">
+      <section class="paper-card paper-card--compact" aria-labelledby="recent-projects-heading">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--color-outline-variant);">
+          <div>
+            <h2 id="recent-projects-heading" class="title-md">Recent Projects</h2>
+            <p class="label-sm" style="color: var(--color-outline); font-weight: 500;">Saved in browser</p>
+          </div>
+          <button type="button" id="new-project-btn" class="btn btn-soft btn-sm">
+            <i data-lucide="plus" class="icon-sm" aria-hidden="true"></i>
+            <span>New</span>
+          </button>
+        </div>
+
+        <div id="recent-projects-list" class="project-list">
+          <!-- Populated dynamically from LocalStorage -->
+        </div>
+
+        <div id="recent-projects-empty" class="body-md" style="padding: 12px; text-align: center; background: var(--color-surface-container-low); border-radius: var(--radius-md); border: 1px dashed var(--color-outline-variant);">
+          No saved projects yet. Analyse a request and click <strong>Save Project</strong>.
+        </div>
+      </section>
+
+      <!-- Proofreader Status Key -->
+      <section class="paper-card paper-card--compact paper-card--tinted" aria-label="Status key">
+        <h3 class="label-md" style="text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-on-surface-variant); margin-bottom: 10px;">Proofreader Status Key</h3>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span class="status-pill status-pill--confirmed" style="width: fit-content;">
+              <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+              <span>Confirmed</span>
+            </span>
+            <p class="body-md" style="font-size: 12.5px;">Explicitly stated by the client with a verbatim quote.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span class="status-pill status-pill--unclear" style="width: fit-content;">
+              <i data-lucide="help-circle" class="icon-sm" aria-hidden="true"></i>
+              <span>Unclear</span>
+            </span>
+            <p class="body-md" style="font-size: 12.5px;">Vague terms like "modern" or "ASAP" needing definition.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span class="status-pill status-pill--missing" style="width: fit-content;">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle></svg>
+              <span>Missing</span>
+            </span>
+            <p class="body-md" style="font-size: 12.5px;">Essential decisions not provided—never assumed.</p>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="workspace-main">
+
+      <!-- Workspace Heading -->
+      <section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span class="section-kicker">Project Brief Workspace</span>
+          <h1 class="headline-lg">Paste a client request to begin review.</h1>
+          <p class="body-md" style="max-width: 64ch;">
+            BriefReady uses deterministic browser-side rule matching to separate confirmed facts, vague phrases, and missing decisions—without fabricating details.
+          </p>
+        </div>
+        <a href="brief.html" id="top-open-brief-link" class="btn btn-secondary btn-sm" hidden>
+          <i data-lucide="file-text" class="icon-sm" aria-hidden="true"></i>
+          <span>Open Editable Brief</span>
+        </a>
+      </section>
+
+      <!-- Step 1: Project Request Composer Card -->
+      <section id="composer-section" class="paper-card" aria-labelledby="composer-heading">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--color-outline-variant);">
+          <div>
+            <h2 id="composer-heading" class="title-lg">Client project request</h2>
+            <p class="body-md">Paste an email, chat thread, or meeting notes below.</p>
+          </div>
+
+          <div class="sample-pills" role="group" aria-label="Load sample project requests">
+            <span class="label-sm" style="color: var(--color-outline);">Examples:</span>
+            <button type="button" class="sample-pill" data-sample="ecommerce">
+              <i data-lucide="shopping-bag" class="icon-sm" style="color: var(--color-primary);" aria-hidden="true"></i>
+              <span>E-Commerce Store</span>
+            </button>
+            <button type="button" class="sample-pill" data-sample="saas">
+              <i data-lucide="calendar-check" class="icon-sm" style="color: var(--color-primary);" aria-hidden="true"></i>
+              <span>Booking Portal</span>
+            </button>
+            <button type="button" class="sample-pill" data-sample="redesign">
+              <i data-lucide="layout-template" class="icon-sm" style="color: var(--color-primary);" aria-hidden="true"></i>
+              <span>Website Redesign</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="composer-form-body" style="display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <label for="project-title-input" class="field-label">Project name <span style="font-weight: 400; color: var(--color-outline);">(optional — auto-detected from request)</span></label>
+            <input type="text" id="project-title-input" class="text-input input-sm" placeholder="e.g., E-Commerce Storefront" maxlength="90">
+          </div>
+
+          <div>
+            <label for="client-request-input" class="field-label">Client message <span style="color: var(--color-missing);">*</span></label>
+            <textarea id="client-request-input" class="text-area" rows="6" placeholder="Paste your client's message here, or pick an example above (e.g., &quot;Build an e-commerce website with product pages and online payment. Make it modern and complete it ASAP.&quot;)..." aria-describedby="composer-hint input-error"></textarea>
+
+            <div id="composer-hint" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--color-outline);">
+              <span>Processed locally in your browser · Original wording preserved verbatim</span>
+              <span class="tabular-nums"><strong id="char-count" style="color: var(--color-on-surface);">0</strong> characters · <strong id="word-count" style="color: var(--color-on-surface);">0</strong> words</span>
+            </div>
+          </div>
+
+          <!-- Input Validation Alert -->
+          <div id="input-error" class="alert-banner alert-banner--error" role="alert" hidden>
+            <i data-lucide="alert-circle" class="icon-md" style="color: var(--color-missing); margin-top: 2px;" aria-hidden="true"></i>
+            <div>
+              <strong id="input-error-title" style="display: block;">Message is empty</strong>
+              <span id="input-error-body">Please paste at least a short sentence or load one of the example requests above.</span>
+            </div>
+          </div>
+
+          <!-- Composer Action Row -->
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" id="try-example-btn" class="btn btn-secondary">
+                <i data-lucide="wand-2" class="icon-sm" style="color: var(--color-primary);" aria-hidden="true"></i>
+                <span>Load Example Request</span>
+              </button>
+              <button type="button" id="clear-request-btn" class="btn btn-ghost">
+                <i data-lucide="eraser" class="icon-sm" aria-hidden="true"></i>
+                <span>Clear</span>
+              </button>
+            </div>
+
+            <button type="button" id="analyse-request-btn" class="btn btn-primary btn-lg">
+              <i data-lucide="scan-text" class="icon-md" aria-hidden="true"></i>
+              <span>Analyse Request</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Smooth Loading State -->
+        <div id="analysis-loading" hidden aria-live="polite" style="padding: 28px 20px; border-radius: var(--radius-md); background-color: var(--color-surface-container-low); border: 1px solid var(--color-outline-variant); display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <i data-lucide="loader-2" class="icon-md spin-icon" style="color: var(--color-primary);" aria-hidden="true"></i>
+            <span class="title-md">Marking up client message…</span>
+          </div>
+          <p class="body-md">Extracting verbatim confirmed phrases, flagging vague terms, and detecting missing scoping decisions.</p>
+          <div class="readiness-track" style="width: 100%; height: 8px;">
+            <div id="loading-bar-fill" class="loading-bar-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2 & 3: Live Analysis Results Workspace -->
+      <section id="results-section" hidden aria-label="Analysis results" style="display: flex; flex-direction: column; gap: 20px;">
+
+        <!-- Project Completeness & Action Banner -->
+        <div class="paper-card paper-card--compact" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 240px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+              <h2 id="results-project-title" class="headline-md">Project Analysis</h2>
+              <span id="review-status-pill" class="status-pill status-pill--unclear">Needs clarification</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <div class="readiness-track" style="width: 190px; height: 9px;" aria-label="Project completeness bar">
+                <div id="res-bar-confirmed" class="readiness-seg readiness-seg--confirmed" style="width: 0%;"></div>
+                <div id="res-bar-unclear" class="readiness-seg readiness-seg--unclear" style="width: 0%;"></div>
+                <div id="res-bar-missing" class="readiness-seg readiness-seg--missing" style="width: 0%;"></div>
+              </div>
+              <span id="completeness-label" class="label-md tabular-nums" style="color: var(--color-on-surface-variant);">0% confirmed</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" id="save-project-btn" class="btn btn-secondary">
+              <i data-lucide="bookmark-check" class="icon-sm" aria-hidden="true"></i>
+              <span>Save Project</span>
+            </button>
+            <a href="brief.html" id="open-brief-btn" class="btn btn-primary">
+              <span>Edit Project Brief</span>
+              <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mobile Pane Tabs (Original Message vs Analysis Cards) -->
+        <div class="mobile-pane-tabs segmented-tabs segmented-tabs--full" role="tablist" aria-label="Review workspace panes">
+          <button type="button" role="tab" id="mobile-tab-original" class="segmented-tab is-active" aria-selected="true" aria-controls="pane-original">Original message</button>
+          <button type="button" role="tab" id="mobile-tab-analysis" class="segmented-tab" aria-selected="false" aria-controls="pane-analysis">Analysis &amp; tools</button>
+        </div>
+
+        <!-- Split Workspace: Original Message Left + Structured Analysis Right -->
+        <div id="review-split" class="review-split">
+
+          <!-- SVG Evidence Trace Overlay (Desktop) -->
+          <svg id="evidence-svg" class="evidence-svg-layer" aria-hidden="true">
+            <path id="evidence-line" class="trace-path-animated" d="" fill="none" stroke="#4338CA" stroke-width="2" opacity="0.9"></path>
+            <circle id="evidence-dot-start" cx="0" cy="0" r="4" fill="#4338CA" opacity="0"></circle>
+            <circle id="evidence-dot-end" cx="0" cy="0" r="4" fill="#4338CA" opacity="0"></circle>
+          </svg>
+
+          <!-- Left Sticky Pane: Original Client Request + Vague Word Lens -->
+          <section id="pane-original" class="review-left-pane" aria-labelledby="original-msg-heading">
+            <div class="paper-card paper-card--compact" style="display: flex; flex-direction: column; gap: 14px;">
+              <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--color-outline-variant);">
+                <div>
+                  <h3 id="original-msg-heading" class="headline-md">Original message</h3>
+                  <p class="body-md" style="font-size: 13px;">Click highlighted phrases to trace evidence or inspect vague words.</p>
+                </div>
+                <button type="button" id="edit-source-btn" class="btn btn-ghost btn-sm" title="Scroll back to edit message">
+                  <i data-lucide="pencil" class="icon-sm" aria-hidden="true"></i>
+                  <span>Edit</span>
+                </button>
+              </div>
+
+              <blockquote id="annotated-message" class="annotated-message"></blockquote>
+
+              <!-- Vague Word Lens Popover -->
+              <div id="vague-lens-popover" class="vague-lens surface-enter" role="dialog" aria-labelledby="lens-title" hidden>
+                <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+                  <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+                    <i data-lucide="search" class="icon-md" style="color: var(--color-unclear);" aria-hidden="true"></i>
+                    <span id="lens-title" class="title-md">Vague Word Lens: "<span id="lens-word"></span>"</span>
+                  </div>
+                  <button type="button" id="lens-close-btn" class="btn btn-ghost btn-icon" aria-label="Close Vague Word Lens">
+                    <i data-lucide="x" class="icon-sm" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p id="lens-reason" class="body-md"></p>
+                <div class="vague-lens-question">
+                  <span class="label-sm" style="color: var(--color-primary);">Ready question for client</span>
+                  <p id="lens-question" style="font-size: 13.5px; color: var(--color-on-surface);"></p>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                  <span class="label-sm" style="color: var(--color-outline); font-weight: 500;">Click any amber phrase to switch</span>
+                  <button type="button" id="lens-copy-btn" class="btn btn-primary btn-sm">
+                    <i data-lucide="copy" class="icon-sm" aria-hidden="true"></i>
+                    <span id="lens-copy-label">Copy question</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right Pane: Sub-Tabs (Requirements / Deliverables Checklist / Client Questions) -->
+          <section id="pane-analysis" class="review-right-pane" aria-label="Extracted review details">
+
+            <!-- Right-Pane View Switcher -->
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+              <div class="segmented-tabs" role="tablist" aria-label="Analysis views">
+                <button type="button" role="tab" class="segmented-tab is-active" data-subtab="requirements" aria-selected="true" aria-controls="subpane-requirements">
+                  <span>Requirements</span>
+                  <span id="tab-badge-req" class="tabular-nums" style="opacity: 0.75;">(0)</span>
+                </button>
+                <button type="button" role="tab" class="segmented-tab" data-subtab="checklist" aria-selected="false" aria-controls="subpane-checklist">
+                  <span>Deliverables</span>
+                  <span id="tab-badge-chk" class="tabular-nums" style="opacity: 0.75;">(0)</span>
+                </button>
+                <button type="button" role="tab" class="segmented-tab" data-subtab="questions" aria-selected="false" aria-controls="subpane-questions">
+                  <span>Client Questions</span>
+                  <span id="tab-badge-q" class="tabular-nums" style="opacity: 0.75;">(0)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- SUBPANE 1: Requirements (Confirmed / Unclear / Missing / Needs Review) -->
+            <div id="subpane-requirements" role="tabpanel" style="display: flex; flex-direction: column; gap: 18px;">
+              <div class="filter-bar" role="group" aria-label="Filter requirement categories">
+                <button type="button" class="filter-chip is-active" data-filter="all">All (<span id="flt-all">0</span>)</button>
+                <button type="button" class="filter-chip" data-filter="confirmed">Confirmed (<span id="flt-confirmed">0</span>)</button>
+                <button type="button" class="filter-chip" data-filter="unclear">Unclear (<span id="flt-unclear">0</span>)</button>
+                <button type="button" class="filter-chip" data-filter="missing">Missing (<span id="flt-missing">0</span>)</button>
+              </div>
+
+              <!-- Confirmed Group -->
+              <div class="category-section" id="group-confirmed">
+                <div class="category-heading">
+                  <span style="color: var(--color-confirmed);">Confirmed Requirements — Explicitly Stated</span>
+                  <span id="grp-count-confirmed" class="tabular-nums">0</span>
+                </div>
+                <div id="list-confirmed" style="display: flex; flex-direction: column; gap: 12px;"></div>
+              </div>
+
+              <!-- Unclear Group -->
+              <div class="category-section" id="group-unclear">
+                <div class="category-heading">
+                  <span style="color: var(--color-unclear);">Unclear Requirements — Needs Clarification</span>
+                  <span id="grp-count-unclear" class="tabular-nums">0</span>
+                </div>
+                <div id="list-unclear" style="display: flex; flex-direction: column; gap: 12px;"></div>
+              </div>
+
+              <!-- Missing Group -->
+              <div class="category-section" id="group-missing">
+                <div class="category-heading">
+                  <span style="color: var(--color-missing);">Missing Information — Not Provided by Client</span>
+                  <span id="grp-count-missing" class="tabular-nums">0</span>
+                </div>
+                <div id="list-missing" style="display: flex; flex-direction: column; gap: 12px;"></div>
+              </div>
+
+              <!-- Unclassified / Manual Review Safety Net -->
+              <div class="category-section" id="group-review" hidden>
+                <div class="category-heading">
+                  <span>Flagged for Manual Review — Unclassified Clauses</span>
+                  <span id="grp-count-review" class="tabular-nums">0</span>
+                </div>
+                <div id="list-review" style="display: flex; flex-direction: column; gap: 12px;"></div>
+              </div>
+            </div>
+
+            <!-- SUBPANE 2: Deliverables Checklist -->
+            <div id="subpane-checklist" role="tabpanel" hidden style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="paper-card paper-card--compact paper-card--tinted" style="display: flex; flex-direction: column; gap: 14px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--color-outline-variant); padding-bottom: 10px;">
+                  <div>
+                    <h3 class="title-lg">Deliverables Checklist</h3>
+                    <p class="body-md" style="font-size: 13px;">Built strictly from confirmed scope. Unresolved items stay marked "To be confirmed".</p>
+                  </div>
+                  <span id="checklist-progress-badge" class="status-pill status-pill--answer">0 / 0 done</span>
+                </div>
+
+                <ul id="workspace-checklist" class="checklist"></ul>
+              </div>
+            </div>
+
+            <!-- SUBPANE 3: Prioritised Client Questions -->
+            <div id="subpane-questions" role="tabpanel" hidden style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="paper-card paper-card--compact" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+                <div>
+                  <h3 class="title-lg">Prioritised Client Questions</h3>
+                  <p class="body-md" style="font-size: 13px;">Check the questions you want to ask, copy one at a time, or copy the ready-to-send client message.</p>
+                </div>
+                <button type="button" id="ws-copy-all-questions" class="btn btn-primary btn-sm">
+                  <i data-lucide="copy" class="icon-sm" aria-hidden="true"></i>
+                  <span>Copy All Questions</span>
+                </button>
+              </div>
+
+              <div id="workspace-questions-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+
+              <!-- Live Composed Message Draft -->
+              <div class="paper-card paper-card--compact paper-card--tinted" style="display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                  <label for="ws-compiled-message" class="title-md">Ready-to-send client message</label>
+                  <button type="button" id="ws-copy-message-btn" class="btn btn-secondary btn-sm">
+                    <i data-lucide="mail" class="icon-sm" aria-hidden="true"></i>
+                    <span>Copy Message</span>
+                  </button>
+                </div>
+                <textarea id="ws-compiled-message" class="text-area input-sm" rows="9" readonly></textarea>
+              </div>
+            </div>
+
+          </section>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="body-md"><strong>BriefReady</strong> · Honest scoping workspace · All analysis runs locally in your browser.</span>
+      <div class="footer-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="brief.html" class="nav-link">Editable Brief</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="scripts/project-storage.js" defer></script>
+  <script src="scripts/request-analyzer.js" defer></script>
+  <script src="scripts/client-questions.js" defer></script>
+  <script src="scripts/navigation.js" defer></script>
+  <script src="scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BriefReady turns vague client project requests into clear, honest project briefs—highlighting confirmed requirements, unclear wording, missing decisions, and prioritized client questions.">
+  <title>BriefReady — Know what's agreed before you build</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/colors-and-fonts.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body data-page="landing">
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" aria-label="BriefReady Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+          </span>
+          <span class="brand-name">BriefReady</span>
+        </a>
+      </div>
+
+      <!-- Segmented Section Toggle Bar -->
+      <nav class="nav-toggle-bar nav-toggle-bar--desktop-only" aria-label="Section switcher">
+        <a href="#overview" class="nav-toggle-item is-active">Overview</a>
+        <a href="#how-it-works" class="nav-toggle-item">How It Works</a>
+        <a href="#features" class="nav-toggle-item">Features</a>
+        <a href="#benefits" class="nav-toggle-item">Benefits</a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="header-actions header-actions--desktop">
+        <a href="brief.html" class="btn btn-ghost btn-sm">Brief Editor</a>
+        <a href="workspace.html" class="btn btn-primary btn-sm">
+          <span>Create Your Brief</span>
+          <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+        <i data-lucide="menu" class="icon-md" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="#overview" class="nav-link">Overview</a>
+      <a href="#how-it-works" class="nav-link">How It Works</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#benefits" class="nav-link">Benefits</a>
+      <a href="workspace.html" class="nav-link">Workspace</a>
+      <a href="brief.html" class="nav-link">Editable Brief</a>
+      <a href="workspace.html" class="btn btn-primary" style="margin-top: 6px;">Create Your Brief</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section id="overview" class="hero-section paper-grid-bg">
+      <div class="ambient-paper-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+
+        <!-- Left 5 Cols: Copy & Primary CTA -->
+        <div class="hero-copy">
+          <span class="hero-eyebrow">
+            <i data-lucide="file-check-2" class="icon-sm" aria-hidden="true"></i>
+            <span>Proofreader-grade scoping · Runs 100% in your browser</span>
+          </span>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <h1 class="display-lg">Know what's agreed before you build.</h1>
+            <p class="body-lg" style="max-width: 54ch;">
+              BriefReady turns a vague client email or chat message into an honest, traceable project brief. Every confirmed requirement cites the client's exact words, vague phrases get flagged, and missing decisions stay visible—never invented.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="workspace.html" class="btn btn-primary btn-lg">
+              <span>Create Your Brief</span>
+              <i data-lucide="arrow-right" class="icon-md" aria-hidden="true"></i>
+            </a>
+            <a href="workspace.html?sample=ecommerce" class="btn btn-secondary btn-lg">
+              <i data-lucide="sparkles" class="icon-sm" aria-hidden="true"></i>
+              <span>Try Sample Request</span>
+            </a>
+          </div>
+
+          <div class="hero-trust-row">
+            <span class="hero-trust-item">
+              <i data-lucide="shield-check" class="icon-sm" style="color: var(--color-confirmed);" aria-hidden="true"></i>
+              <span>Zero invented facts</span>
+            </span>
+            <span class="hero-trust-item">
+              <i data-lucide="quote" class="icon-sm" style="color: var(--color-primary);" aria-hidden="true"></i>
+              <span>Verbatim quote citations</span>
+            </span>
+            <span class="hero-trust-item">
+              <i data-lucide="lock" class="icon-sm" style="color: var(--color-on-surface-variant);" aria-hidden="true"></i>
+              <span>Private &amp; local</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Interactive 3D Floating Document Preview -->
+        <div class="hero-3d-stage" id="hero-3d-stage">
+          <div class="hero-depth-sheet" aria-hidden="true"></div>
+
+          <div class="hero-doc-card" id="hero-visual">
+            <!-- Mini Window Header -->
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--color-outline-variant);">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="clipboard-check" class="icon-md" style="color: var(--color-primary);" aria-hidden="true"></i>
+                <span class="label-lg" style="color: var(--color-on-surface); font-weight: 600;">Brief readiness</span>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <span class="status-pill status-pill--confirmed">
+                  <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                  <span>3 Confirmed</span>
+                </span>
+                <span class="status-pill status-pill--unclear">
+                  <i data-lucide="help-circle" class="icon-sm" aria-hidden="true"></i>
+                  <span>2 Unclear</span>
+                </span>
+                <span class="status-pill status-pill--missing">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle></svg>
+                  <span>4 Missing</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- SVG Fine Connector Lines -->
+            <svg id="hero-svg" class="evidence-svg-layer" aria-hidden="true">
+              <path id="hero-line-1" class="trace-path-animated" d="" fill="none" stroke="#15803D" stroke-width="1.6"></path>
+              <path id="hero-line-2" class="trace-path-animated" d="" fill="none" stroke="#B45309" stroke-width="1.6"></path>
+              <circle id="hero-dot-1a" cx="0" cy="0" r="3.5" fill="#15803D" opacity="0"></circle>
+              <circle id="hero-dot-1b" cx="0" cy="0" r="3.5" fill="#15803D" opacity="0"></circle>
+              <circle id="hero-dot-2a" cx="0" cy="0" r="3.5" fill="#B45309" opacity="0"></circle>
+              <circle id="hero-dot-2b" cx="0" cy="0" r="3.5" fill="#B45309" opacity="0"></circle>
+            </svg>
+
+            <!-- Split Visual: Client Message Left, Status Cards Right -->
+            <div class="hero-doc-split" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; position: relative; z-index: 2;">
+              <!-- Client Message -->
+              <div id="hv-msg-box" style="background-color: var(--color-surface-container-low); border: 1px solid var(--color-outline-variant); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+                <span class="label-sm" style="color: var(--color-on-surface-variant); text-transform: uppercase; letter-spacing: 0.06em;">Client message</span>
+                <p style="font-size: 14px; line-height: 1.75; color: var(--color-on-surface);">
+                  "Build an
+                  <mark id="hv-phrase-scope" class="phrase-mark phrase-mark--confirmed">e-commerce website</mark>
+                  with <mark class="phrase-mark phrase-mark--confirmed">product pages</mark> and <mark class="phrase-mark phrase-mark--confirmed">online payment</mark>. Make it
+                  <mark id="hv-phrase-modern" class="phrase-mark phrase-mark--unclear">modern</mark>
+                  and complete it
+                  <mark class="phrase-mark phrase-mark--unclear">ASAP</mark>."
+                </p>
+                <div style="padding-top: 8px; border-top: 1px solid var(--color-outline-variant); font-size: 12px; color: var(--color-outline);">
+                  Original wording preserved verbatim
+                </div>
+              </div>
+
+              <!-- Status Cards Stack -->
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- Confirmed Card -->
+                <div id="hv-card-confirmed" style="background: var(--color-surface-container-lowest); border: 1px solid var(--color-confirmed); border-radius: var(--radius-md); padding: 12px; box-shadow: var(--shadow-xs);">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+                    <span class="label-lg" style="color: var(--color-on-surface); font-weight: 600;">Project scope</span>
+                    <span class="status-pill status-pill--confirmed">Confirmed</span>
+                  </div>
+                  <p class="body-md">E-commerce site with product pages &amp; online payment.</p>
+                </div>
+
+                <!-- Unclear Card -->
+                <div id="hv-card-unclear" style="background: var(--color-surface-container-lowest); border: 1px solid var(--color-unclear); border-radius: var(--radius-md); padding: 12px; box-shadow: var(--shadow-xs);">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+                    <span class="label-lg" style="color: var(--color-on-surface); font-weight: 600;">Visual direction</span>
+                    <span class="status-pill status-pill--unclear">Unclear</span>
+                  </div>
+                  <p class="body-md">"Modern" has no visual references yet.</p>
+                </div>
+
+                <!-- Missing Card -->
+                <div style="background: var(--color-surface-container-lowest); border: 1px dashed var(--color-missing); border-radius: var(--radius-md); padding: 12px; box-shadow: var(--shadow-xs);">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+                    <span class="label-lg" style="color: var(--color-on-surface); font-weight: 600;">Payment gateway &amp; budget</span>
+                    <span class="status-pill status-pill--missing">Missing</span>
+                  </div>
+                  <p class="body-md">Not mentioned. Marked "To be confirmed".</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-floating-tag" aria-hidden="true">
+            <i data-lucide="git-commit-horizontal" class="icon-sm"></i>
+            <span>Every claim linked to client evidence</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section-band section-band--tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">How It Works</span>
+          <h2 class="headline-lg">From vague message to honest brief in three steps.</h2>
+          <p class="body-lg">
+            No complex integrations or account setup. Paste a single client request and walk away with a clear scope document and prioritised questions.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="paper-card card-3d-hover reveal">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <span class="step-icon-box" aria-hidden="true">
+                <i data-lucide="clipboard-paste" class="icon-md"></i>
+              </span>
+              <h3 class="headline-md">1. Paste</h3>
+            </div>
+            <p class="body-md">
+              Drop in any raw client email, WhatsApp note, Slack message, or call summary. Your original wording stays intact alongside the review.
+            </p>
+          </article>
+
+          <article class="paper-card card-3d-hover reveal reveal-delay-1">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <span class="step-icon-box" aria-hidden="true">
+                <i data-lucide="scan-search" class="icon-md"></i>
+              </span>
+              <h3 class="headline-md">2. Review</h3>
+            </div>
+            <p class="body-md">
+              Inspect Confirmed requirements with verbatim quotes, click flagged vague words like "modern" or "ASAP", and spot every missing decision immediately.
+            </p>
+          </article>
+
+          <article class="paper-card card-3d-hover reveal reveal-delay-2">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <span class="step-icon-box" aria-hidden="true">
+                <i data-lucide="send" class="icon-md"></i>
+              </span>
+              <h3 class="headline-md">3. Clarify &amp; Export</h3>
+            </div>
+            <p class="body-md">
+              Copy prioritised client questions in one click, edit the brief with unresolved items marked "To be confirmed", save locally, or export to PDF.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Features Section (Stitch Mini UI Previews) -->
+    <section id="features" class="section-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Core Features</span>
+          <h2 class="headline-lg">Proofreader's clarity for client scoping.</h2>
+          <p class="body-lg">
+            Purpose-built tools keep freelancers and small teams from guessing pages, budgets, or deadlines before quoting.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Feature 1: Evidence Trace -->
+          <article class="feature-card card-3d-hover reveal">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <h3 class="headline-md">Evidence Trace</h3>
+              <p class="body-md">
+                Hover or click any requirement card to trace a live proofreader line back to the client's exact phrase—nothing is ever fabricated.
+              </p>
+            </div>
+            <div class="mini-preview">
+              <div class="mini-preview-box">
+                "...with <mark class="phrase-mark phrase-mark--confirmed">product pages and online payment</mark>."
+              </div>
+              <div style="display: flex; justify-content: center; color: var(--color-primary);" aria-hidden="true">
+                <i data-lucide="arrow-down" class="icon-sm"></i>
+              </div>
+              <div class="mini-preview-box mini-preview-box--accent" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <span class="label-md">Requested features</span>
+                <span class="status-pill status-pill--confirmed">Confirmed</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 2: Vague Word Lens -->
+          <article class="feature-card card-3d-hover reveal reveal-delay-1">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <h3 class="headline-md">Vague Word Lens</h3>
+              <p class="body-md">
+                Click subjective words like "modern", "simple", or "ASAP" to see why they create delivery risk and copy a ready client question.
+              </p>
+            </div>
+            <div class="mini-preview">
+              <div style="font-size: 13px; color: var(--color-on-surface);">
+                "We need a <span class="phrase-mark phrase-mark--unclear">modern</span> website"
+              </div>
+              <div class="mini-preview-box mini-preview-box--accent" style="display: flex; flex-direction: column; gap: 4px;">
+                <span class="label-sm" style="color: var(--color-primary);">Ready client question</span>
+                <p style="font-size: 13px; color: var(--color-on-surface);">"Can you share 2–3 sites whose style you like?"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 3: Close the Gap -->
+          <article class="feature-card card-3d-hover reveal reveal-delay-2">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <h3 class="headline-md">Close the Gap</h3>
+              <p class="body-md">
+                Record the client's reply directly on any Unclear or Missing card. It switches to Confirmed and updates your editable brief automatically.
+              </p>
+            </div>
+            <div class="mini-preview">
+              <div class="mini-preview-box" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <span class="label-md">Launch timeline</span>
+                <span class="status-pill status-pill--confirmed">Confirmed</span>
+              </div>
+              <div class="mini-preview-box" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <span style="font-size: 13px;">May 15 before launch</span>
+                <span class="status-pill status-pill--answer">Client answer</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Secondary Feature Highlight Row -->
+        <div class="grid-2" style="margin-top: 24px;">
+          <article class="paper-card paper-card--tinted card-3d-hover reveal" style="display: flex; gap: 16px; align-items: flex-start;">
+            <span class="step-icon-box" aria-hidden="true">
+              <i data-lucide="file-edit" class="icon-md"></i>
+            </span>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <h3 class="title-lg">Editable Brief &amp; Deliverables Checklist</h3>
+              <p class="body-md">
+                Only explicitly confirmed scope enters your deliverables commitments. Everything unresolved stays clearly tagged <strong>"To be confirmed"</strong>, and prints cleanly to PDF.
+              </p>
+            </div>
+          </article>
+
+          <article class="paper-card paper-card--tinted card-3d-hover reveal reveal-delay-1" style="display: flex; gap: 16px; align-items: flex-start;">
+            <span class="step-icon-box" aria-hidden="true">
+              <i data-lucide="message-square-warning" class="icon-md"></i>
+            </span>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <h3 class="title-lg">Prioritised Client Questions</h3>
+              <p class="body-md">
+                Questions are ranked High, Medium, and Low with clear context. Copy a single question or assemble a polite client follow-up message in seconds.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="section-band section-band--tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Why BriefReady</span>
+          <h2 class="headline-lg">Built for freelancers and small teams who hate scope surprises.</h2>
+        </div>
+
+        <div class="grid-4">
+          <article class="benefit-card card-3d-hover reveal">
+            <i data-lucide="alert-triangle" class="icon-md" style="color: var(--color-unclear);" aria-hidden="true"></i>
+            <h3 class="title-md">Prevent scope creep</h3>
+            <p class="body-md">Surface hidden assumptions about pages, copywriting, and deadlines before writing a single line of code.</p>
+          </article>
+
+          <article class="benefit-card card-3d-hover reveal reveal-delay-1">
+            <i data-lucide="check-check" class="icon-md" style="color: var(--color-confirmed);" aria-hidden="true"></i>
+            <h3 class="title-md">Quote with confidence</h3>
+            <p class="body-md">Know exactly what is locked in versus what still needs a client decision before sending estimates.</p>
+          </article>
+
+          <article class="benefit-card card-3d-hover reveal reveal-delay-2">
+            <i data-lucide="clock-3" class="icon-md" style="color: var(--color-primary);" aria-hidden="true"></i>
+            <h3 class="title-md">Save hours of back-and-forth</h3>
+            <p class="body-md">Send one crisp, prioritised list of questions instead of five scattered follow-up emails.</p>
+          </article>
+
+          <article class="benefit-card card-3d-hover reveal reveal-delay-3">
+            <i data-lucide="hard-drive" class="icon-md" style="color: var(--color-on-surface);" aria-hidden="true"></i>
+            <h3 class="title-md">Private &amp; saved locally</h3>
+            <p class="body-md">All rule-based analysis and saved briefs stay inside your browser via LocalStorage—zero third-party uploads.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="section-band">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span class="label-md" style="color: #A5B4FC; text-transform: uppercase; letter-spacing: 0.08em;">Ready to review a request?</span>
+            <h2 class="headline-lg">Turn your next vague client message into a clear brief.</h2>
+            <p class="body-lg">
+              Try one of our realistic sample requests or paste your own message right now—no sign-up required.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href="workspace.html" class="btn btn-inverse btn-lg">
+              <span>Create Your Brief</span>
+              <i data-lucide="arrow-right" class="icon-md" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span class="brand-mark" style="width: 28px; height: 28px;" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+          </span>
+          <strong style="font-family: var(--font-display); font-size: 1rem;">BriefReady</strong>
+          <span style="color: var(--color-outline-variant);" aria-hidden="true">—</span>
+          <span class="body-md">Honest project briefs from messy client messages.</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="workspace.html" class="nav-link">Workspace</a>
+          <a href="brief.html" class="nav-link">Editable Brief</a>
+          <a href="workspace.html?sample=ecommerce" class="nav-link" style="color: var(--color-primary);">Try Demo</a>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        Transparency note: BriefReady operates entirely in your browser using deterministic JavaScript rule-matching and structured scoping checks. It never invents unstated client requirements or claims live AI generation.
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="scripts/project-storage.js" defer></script>
+  <script src="scripts/request-analyzer.js" defer></script>
+  <script src="scripts/client-questions.js" defer></script>
+  <script src="scripts/navigation.js" defer></script>
+  <script src="scripts/main.js" defer></script>
+</body>
+</html>

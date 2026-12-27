@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile: Review Workspace — BriefReady</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4338CA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3730A3',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EEF2FF',
+        'secondary': '#5A5893',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E4E0F3',
+        'on-secondary-container': '#161A2B',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'background': '#FAF8F3',
+        'on-background': '#161A2B',
+        'surface': '#FAF8F3',
+        'surface-dim': '#E8E4DA',
+        'surface-bright': '#FAF8F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F2EA',
+        'surface-container': '#EFECE2',
+        'surface-container-high': '#EAE6DA',
+        'surface-container-highest': '#E3DFD1',
+        'on-surface': '#161A2B',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#474B5E',
+        'outline': '#6E7285',
+        'outline-variant': '#DCD7CC',
+        'inverse-surface': '#161A2B',
+        'inverse-on-surface': '#FAF8F3',
+        'confirmed': '#15803D',
+        'on-confirmed': '#FFFFFF',
+        'confirmed-container': '#DCFCE7',
+        'on-confirmed-container': '#14532D',
+        'confirmed-tint': '#F0FDF4',
+        'unclear': '#B45309',
+        'on-unclear': '#FFFFFF',
+        'unclear-container': '#FEF3C7',
+        'on-unclear-container': '#78350F',
+        'unclear-tint': '#FFFBEB',
+        'missing': '#B91C1C',
+        'on-missing': '#FFFFFF',
+        'missing-container': '#FEE2E2',
+        'on-missing-container': '#7F1D1D',
+        'missing-tint': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '160ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes screenEnter {
+      from { opacity: 0; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes phraseSweep {
+      from { opacity: 0; clip-path: inset(0 100% 0 0); }
+      to { opacity: 1; clip-path: inset(0 0 0 0); }
+    }
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes sheetSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screen-enter { animation: screenEnter 250ms ease-out both; }
+    .phrase-sweep { animation: phraseSweep 280ms ease-out both; }
+    .card-rise { animation: cardRise 250ms ease-out both; }
+    .sheet-slide-up { animation: sheetSlideUp 250ms ease-out both; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Top Bar -->
+  <header class="border-b border-outline-variant bg-surface-container-lowest sticky top-0 z-30">
+    <div class="px-page-margin-mobile py-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <a href="../mobile-paste/MobilePaste.html" class="inline-flex items-center gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="w-7 h-7 rounded-md bg-primary text-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Bakery Website</span>
+        </a>
+        <div class="flex items-center gap-gutter-xs" role="status" aria-live="polite">
+          <span class="px-gutter-sm py-0.5 rounded-full bg-confirmed-tint text-confirmed border border-confirmed font-label text-label-sm tabular-nums"><span id="mr-cnt-conf">3</span> ✓</span>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-unclear-tint text-unclear border border-unclear font-label text-label-sm tabular-nums"><span id="mr-cnt-unc">2</span> ?</span>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-missing-tint text-missing border border-dashed border-missing font-label text-label-sm tabular-nums"><span id="mr-cnt-miss">4</span> ○</span>
+        </div>
+      </div>
+
+      <!-- Smoothly Filling Segmented Readiness Bar -->
+      <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden flex" aria-hidden="true">
+        <div id="mr-bar-conf" class="bg-confirmed h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+        <div id="mr-bar-unc" class="bg-unclear h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+        <div id="mr-bar-miss" class="bg-missing h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+      </div>
+
+      <!-- Compact 4-Step Nav -->
+      <nav aria-label="Brief steps" class="grid grid-cols-4 gap-gutter-xs text-center">
+        <a href="../mobile-paste/MobilePaste.html" class="py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-sm">1. Paste</a>
+        <a href="MobileReview.html" aria-current="step" class="py-gutter-xs rounded-sm bg-primary-tint text-primary border border-primary font-label text-label-sm">2. Review</a>
+        <a href="../mobile-brief/MobileBrief.html" class="py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-sm">3. Brief</a>
+        <a href="../mobile-questions/MobileQuestions.html" class="py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-sm">4. Ask</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="screen-enter flex-1 px-page-margin-mobile py-gutter-lg flex flex-col gap-gutter-md">
+
+    <!-- Mobile Pane Tabs -->
+    <div role="tablist" aria-label="Review panes" class="grid grid-cols-2 p-gutter-xs rounded-md bg-surface-container border border-outline-variant">
+      <button role="tab" id="mr-tab-msg" aria-selected="true" aria-controls="mr-pane-msg" tabindex="0" class="px-gutter-sm py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer transition-colors duration-state-change ease-out">
+        Original message
+      </button>
+      <button role="tab" id="mr-tab-cards" aria-selected="false" aria-controls="mr-pane-cards" tabindex="-1" class="px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer transition-colors duration-state-change ease-out">
+        Status cards (9)
+      </button>
+    </div>
+
+    <!-- Pane 1: Original Message + Bottom-Sheet Vague Word Lens -->
+    <section id="mr-pane-msg" aria-label="Original client message" class="flex flex-col gap-gutter-md">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Original message</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tap highlighted words</span>
+        </div>
+
+        <blockquote class="font-body text-body-lg leading-relaxed text-on-surface bg-surface p-gutter-md rounded-md border border-outline-variant">
+          &#34;Hi, we need a
+          <button type="button" id="mr-phrase-modern" class="phrase-sweep inline px-gutter-xs py-0.5 rounded-sm bg-unclear-tint text-on-surface border-b-2 border-unclear font-body text-body-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer" style="animation-delay: 80ms">modern</button>
+          <button type="button" class="phrase-sweep inline px-gutter-xs py-0.5 rounded-sm bg-confirmed-tint text-on-surface border-b-2 border-confirmed font-body text-body-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer" style="animation-delay: 160ms">website for our bakery</button>
+          with a
+          <button type="button" class="phrase-sweep inline px-gutter-xs py-0.5 rounded-sm bg-confirmed-tint text-on-surface border-b-2 border-confirmed font-body text-body-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer" style="animation-delay: 240ms">contact form</button>
+          and
+          <button type="button" class="phrase-sweep inline px-gutter-xs py-0.5 rounded-sm bg-confirmed-tint text-on-surface border-b-2 border-confirmed font-body text-body-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer" style="animation-delay: 320ms">photo gallery</button>.
+          We need it
+          <button type="button" id="mr-phrase-asap" class="phrase-sweep inline px-gutter-xs py-0.5 rounded-sm bg-unclear-container text-on-surface border-b-2 border-unclear ring-2 ring-primary ring-offset-1 font-body text-body-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer" style="animation-delay: 400ms">ASAP</button>.
+          <button type="button" class="phrase-sweep inline px-gutter-xs py-0.5 rounded-sm bg-confirmed-tint text-on-surface border-b-2 border-confirmed font-body text-body-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer" style="animation-delay: 480ms">We&#39;ll send the photos</button>.&#34;
+        </blockquote>
+
+        <!-- Slide-Up Bottom Sheet: Vague Word Lens -->
+        <div id="mr-lens-box" role="dialog" aria-labelledby="mr-lens-title" class="sheet-slide-up rounded-t-lg rounded-b-md bg-surface-container-low border border-primary p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-gutter-xs" aria-hidden="true"></div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs min-w-0">
+              <span class="material-symbols-outlined text-unclear text-title-md shrink-0" aria-hidden="true">search</span>
+              <span id="mr-lens-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Vague Word: &#34;<span id="mr-lens-word">ASAP</span>&#34;</span>
+            </div>
+            <button type="button" id="mr-lens-close" aria-label="Close lens" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-variant cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <p id="mr-lens-reason" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            &#34;ASAP&#34; gives no calendar date or milestone. One client means 2 weeks; another means 2 months.
+          </p>
+          <div class="p-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Ready question</span>
+            <p id="mr-lens-q" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              &#34;What target launch date are you aiming for, and is there an opening or event tied to it?&#34;
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pane 2: Status Cards with Staggered Rise + Morphing Badge -->
+    <section id="mr-pane-cards" hidden aria-label="Status cards" class="flex flex-col gap-gutter-md">
+      <!-- Selected Card: Dates (Add client answer morphs badge to green Confirmed) -->
+      <article id="mr-card-asap" class="card-rise bg-surface-container-lowest border-2 border-primary rounded-lg p-gutter-md flex flex-col gap-gutter-sm" style="animation-delay: 0ms">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Dates · Selected</span>
+          <span id="mr-asap-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-unclear-tint text-unclear border border-unclear font-label text-label-sm transition-colors duration-state-change ease-out">
+            <span id="mr-asap-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">help</span>
+            <span id="mr-asap-text">Unclear</span>
+          </span>
+        </div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Target launch date</h2>
+        <p id="mr-asap-source" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant bg-surface-container-low px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant">
+          Source: &#34;We need it ASAP.&#34;
+        </p>
+        <button id="mr-add-answer-btn" type="button" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-primary-tint text-primary border border-outline-variant font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_comment</span>
+          <span>Add client answer</span>
+        </button>
+
+        <!-- Slide-Up Answer Bottom Sheet -->
+        <div id="mr-answer-sheet" hidden class="sheet-slide-up mt-gutter-xs p-gutter-md rounded-md bg-surface-container-low border border-primary flex flex-col gap-gutter-sm">
+          <label for="mr-answer-input" class="font-label text-label-sm text-on-surface">Client answer for target launch date</label>
+          <input id="mr-answer-input" type="text" value="Grand opening Saturday, Nov 14" class="w-full rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary">
+          <div class="flex items-center justify-end gap-gutter-sm">
+            <button id="mr-answer-cancel" type="button" class="px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-sm cursor-pointer">Cancel</button>
+            <button id="mr-answer-save" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-primary text-on-primary font-label text-label-sm cursor-pointer">Save &amp; confirm</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Confirmed Card: Deliverables -->
+      <article class="card-rise bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm" style="animation-delay: 60ms">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Deliverables</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-confirmed-tint text-confirmed border border-confirmed font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+            <span>Confirmed</span>
+          </span>
+        </div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bakery website</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant bg-surface-container-low px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant">
+          Source: &#34;website for our bakery&#34;
+        </p>
+      </article>
+
+      <!-- Missing Card: Constraints -->
+      <article class="card-rise bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm" style="animation-delay: 120ms">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Constraints</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-missing-tint text-missing border border-dashed border-missing font-label text-label-sm">
+            <svg class="w-3 h-3 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle></svg>
+            <span>Missing</span>
+          </span>
+        </div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Budget range</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant bg-surface-container-low px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant">
+          Not mentioned in client message.
+        </p>
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const barConf = document.getElementById('mr-bar-conf');
+      const barUnc = document.getElementById('mr-bar-unc');
+      const barMiss = document.getElementById('mr-bar-miss');
+      const cntConf = document.getElementById('mr-cnt-conf');
+      const cntUnc = document.getElementById('mr-cnt-unc');
+
+      function updateReadinessBar(conf, unc, miss) {
+        const total = conf + unc + miss;
+        barConf.style.width = Math.round((conf / total) * 100) + '%';
+        barUnc.style.width = Math.round((unc / total) * 100) + '%';
+        barMiss.style.width = Math.round((miss / total) * 100) + '%';
+        cntConf.textContent = conf;
+        cntUnc.textContent = unc;
+      }
+
+      // Smooth initial fill of readiness bar
+      requestAnimationFrame(function () {
+        updateReadinessBar(3, 2, 4);
+      });
+
+      const tabMsg = document.getElementById('mr-tab-msg');
+      const tabCards = document.getElementById('mr-tab-cards');
+      const paneMsg = document.getElementById('mr-pane-msg');
+      const paneCards = document.getElementById('mr-pane-cards');
+
+      function setTab(which) {
+        const isMsg = which === 'msg';
+        tabMsg.setAttribute('aria-selected', isMsg ? 'true' : 'false');
+        tabCards.setAttribute('aria-selected', isMsg ? 'false' : 'true');
+        if (isMsg) {
+          tabMsg.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          tabCards.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          paneMsg.hidden = false;
+          paneCards.hidden = true;
+        } else {
+          tabCards.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          tabMsg.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          paneCards.hidden = false;
+          paneMsg.hidden = true;
+        }
+      }
+      tabMsg.addEventListener('click', function () { setTab('msg'); });
+      tabCards.addEventListener('click', function () { setTab('cards'); });
+
+      const lensBox = document.getElementById('mr-lens-box');
+      const lensWord = document.getElementById('mr-lens-word');
+      const lensReason = document.getElementById('mr-lens-reason');
+      const lensQ = document.getElementById('mr-lens-q');
+
+      function openLens(word, reason, q) {
+        lensBox.hidden = false;
+        lensBox.classList.remove('sheet-slide-up');
+        void lensBox.offsetWidth;
+        lensBox.classList.add('sheet-slide-up');
+        lensWord.textContent = word;
+        lensReason.textContent = reason;
+        lensQ.textContent = q;
+      }
+
+      document.getElementById('mr-phrase-modern').addEventListener('click', function () {
+        openLens('modern', '"Modern" means minimalist to one client and bold editorial to another.', '"Can you share 2–3 websites whose look and feel you like?"');
+      });
+      document.getElementById('mr-phrase-asap').addEventListener('click', function () {
+        openLens('ASAP', '"ASAP" gives no calendar date or milestone. One client means 2 weeks; another means 2 months.', '"What target launch date are you aiming for, and is there an opening or event tied to it?"');
+      });
+      document.getElementById('mr-lens-close').addEventListener('click', function () {
+        lensBox.hidden = true;
+      });
+
+      // Add client answer -> slide-up sheet + morph badge to green Confirmed
+      const addBtn = document.getElementById('mr-add-answer-btn');
+      const answerSheet = document.getElementById('mr-answer-sheet');
+      const answerInput = document.getElementById('mr-answer-input');
+      const asapBadge = document.getElementById('mr-asap-badge');
+      const asapIcon = document.getElementById('mr-asap-icon');
+      const asapText = document.getElementById('mr-asap-text');
+      const asapSource = document.getElementById('mr-asap-source');
+
+      addBtn.addEventListener('click', function () {
+        answerSheet.hidden = false;
+      });
+      document.getElementById('mr-answer-cancel').addEventListener('click', function () {
+        answerSheet.hidden = true;
+      });
+      document.getElementById('mr-answer-save').addEventListener('click', function () {
+        const val = answerInput.value.trim();
+        if (!val) return;
+        asapBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-confirmed-tint text-confirmed border border-confirmed font-label text-label-sm transition-colors duration-state-change ease-out';
+        asapIcon.textContent = 'check_circle';
+        asapText.textContent = 'Confirmed';
+        asapSource.textContent = 'Client answer: ' + val;
+        answerSheet.hidden = true;
+        addBtn.hidden = true;
+        updateReadinessBar(4, 1, 4);
+      });
+    })();
+  </script>
+
+
+</body></html>
