@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet the four-person team behind BriefReady — building honest, evidence-backed project briefs.">
+  <title>Team — BriefReady</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/colors-and-fonts.css">
+  <link rel="stylesheet" href="styles/main.css?v=2">
+  <link rel="stylesheet" href="styles/components.css?v=2">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/responsive.css?v=2">
+  <link rel="stylesheet" href="styles/team.css?v=2">
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body data-page="team">
+
+  <!-- Sticky Translucent Navbar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" aria-label="BriefReady Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+          </span>
+          <span class="brand-name">BriefReady</span>
+        </a>
+      </div>
+
+      <!-- Segmented Section Toggle Pill Bar -->
+      <nav class="nav-toggle-bar nav-toggle-bar--team" id="team-nav-toggle" aria-label="Team page sections">
+        <a href="#story" class="nav-toggle-item is-active">Our Story</a>
+        <a href="#team" class="nav-toggle-item">Team</a>
+        <a href="#how-we-work" class="nav-toggle-item">How We Work</a>
+        <a href="#principles" class="nav-toggle-item">Principles</a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="header-actions header-actions--desktop">
+        <a href="brief.html" class="btn btn-editor-highlight btn-sm">
+          <i data-lucide="file-edit" class="icon-sm" aria-hidden="true"></i>
+          <span>Brief Editor</span>
+        </a>
+        <a href="workspace.html" class="btn btn-primary btn-sm">
+          <span>Create Your Brief</span>
+          <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+        <i data-lucide="menu" class="icon-md" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="#story" class="nav-link">Our Story</a>
+      <a href="#team" class="nav-link">Meet Our Team</a>
+      <a href="#how-we-work" class="nav-link">How We Work</a>
+      <a href="#principles" class="nav-link">What Defines Us</a>
+      <a href="workspace.html" class="nav-link">Workspace</a>
+      <a href="brief.html" class="nav-link">Editable Brief</a>
+      <a href="workspace.html" class="btn btn-primary" style="margin-top: 6px;">Create Your Brief</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ====================================================================
+         SECTION 1: HERO
+         ==================================================================== -->
+    <section id="hero" class="hero-section paper-grid-bg">
+      <div class="ambient-paper-glow" aria-hidden="true"></div>
+      <div class="container team-hero-grid">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">
+            <i data-lucide="users" class="icon-sm" aria-hidden="true"></i>
+            <span>4 Contributors · Design, Engineering &amp; AI</span>
+          </span>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <h1 class="display-lg">Meet the Team Behind BriefReady.</h1>
+            <p class="body-lg" style="max-width: 54ch;">
+              We are a four-member design and engineering team focused on a deceptively simple problem: helping freelancers and small teams turn incomplete client messages into honest, evidence-backed project briefs before development begins.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#team" class="btn btn-primary btn-lg">
+              <span>Meet the Four Contributors</span>
+              <i data-lucide="arrow-down" class="icon-md" aria-hidden="true"></i>
+            </a>
+            <a href="#how-we-work" class="btn btn-secondary btn-lg">
+              <i data-lucide="layers" class="icon-sm" aria-hidden="true"></i>
+              <span>How Our Stack Fits Together</span>
+            </a>
+          </div>
+
+          <div class="hero-trust-row">
+            <span class="hero-trust-item">
+              <i data-lucide="check-circle-2" class="icon-sm" style="color: var(--color-confirmed);" aria-hidden="true"></i>
+              <span>Clarity over assumptions</span>
+            </span>
+            <span class="hero-trust-item">
+              <i data-lucide="quote" class="icon-sm" style="color: var(--color-primary);" aria-hidden="true"></i>
+              <span>Client words as evidence</span>
+            </span>
+            <span class="hero-trust-item">
+              <i data-lucide="briefcase" class="icon-sm" style="color: var(--color-on-surface-variant);" aria-hidden="true"></i>
+              <span>Built for freelancers &amp; small teams</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Editorial 3D Team Charter Card -->
+        <div class="hero-3d-stage" id="team-hero-stage">
+          <div class="hero-depth-sheet" aria-hidden="true"></div>
+          <div class="hero-doc-card" id="team-hero-card">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--color-outline-variant);">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="clipboard-check" class="icon-md" style="color: var(--color-primary);" aria-hidden="true"></i>
+                <span class="label-lg" style="color: var(--color-on-surface); font-weight: 600;">Team charter</span>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <span class="status-pill status-pill--confirmed">4 Members</span>
+                <span class="status-pill status-pill--answer">4 Disciplines</span>
+                <span class="status-pill status-pill--unclear">Zero Guesswork</span>
+              </div>
+            </div>
+
+            <div class="team-hero-doc-grid">
+              <div class="team-mission-box">
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                  <span class="label-sm" style="color: var(--color-on-surface-variant); text-transform: uppercase; letter-spacing: 0.06em;">Shared objective</span>
+                  <p style="font-size: 14px; line-height: 1.75; color: var(--color-on-surface);">
+                    "Turn a pasted client request into an
+                    <span class="phrase-mark phrase-mark--confirmed">editable brief &amp; checklist</span>
+                    — keeping
+                    <span class="phrase-mark phrase-mark--unclear">unclear wording</span>
+                    and missing decisions visible until the client replies."
+                  </p>
+                </div>
+                <div style="padding-top: 10px; border-top: 1px solid var(--color-outline-variant); font-size: 12px; color: var(--color-outline);">
+                  Built collaboratively from interface to database
+                </div>
+              </div>
+
+              <div class="team-lanes">
+                <div class="team-lane-card team-lane-card--indigo">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                    <span class="label-md" style="color: var(--color-on-surface);">UI/UX &amp; Frontend</span>
+                    <span class="status-pill status-pill--confirmed" style="font-size: 11px; padding: 2px 8px;">2 Builders</span>
+                  </div>
+                  <p class="body-md" style="font-size: 13px;">Saad Parkar · Owais Naguthane</p>
+                </div>
+
+                <div class="team-lane-card team-lane-card--confirmed">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                    <span class="label-md" style="color: var(--color-on-surface);">Backend, AI &amp; Verification</span>
+                    <span class="status-pill status-pill--answer" style="font-size: 11px; padding: 2px 8px;">Group Lead</span>
+                  </div>
+                  <p class="body-md" style="font-size: 13px;">Lohitaksha Raina (with API support from Saad)</p>
+                </div>
+
+                <div class="team-lane-card team-lane-card--ink">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                    <span class="label-md" style="color: var(--color-on-surface);">Database Integration</span>
+                    <span class="status-pill status-pill--confirmed" style="font-size: 11px; padding: 2px 8px;">Supabase</span>
+                  </div>
+                  <p class="body-md" style="font-size: 13px;">Omkar Arali</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-floating-tag" aria-hidden="true">
+            <i data-lucide="git-merge" class="icon-sm"></i>
+            <span>Design · Frontend · AI Verification · PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: OUR STORY
+         ==================================================================== -->
+    <section id="story" class="section-band section-band--tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Our Story</span>
+          <h2 class="headline-lg">Why we chose to build BriefReady.</h2>
+          <p class="body-lg">
+            Most freelance and small-team projects do not break down in code—they break down in the first five messages, when vague requests turn into silent assumptions.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <article class="paper-card card-3d-hover reveal">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;">
+              <h3 class="headline-md">Where projects usually drift</h3>
+              <span class="status-pill status-pill--missing">Common Friction</span>
+            </div>
+            <p class="body-md">
+              Client requests arrive as quick emails or chat threads—like <em>"Build a modern website quickly"</em>—leaving critical decisions unstated before work starts.
+            </p>
+            <ul class="story-list">
+              <li>
+                <i data-lucide="alert-circle" class="icon-sm" style="color: var(--color-missing); margin-top: 3px;" aria-hidden="true"></i>
+                <span>Page counts, core features, deadlines, and content ownership are frequently omitted.</span>
+              </li>
+              <li>
+                <i data-lucide="help-circle" class="icon-sm" style="color: var(--color-unclear); margin-top: 3px;" aria-hidden="true"></i>
+                <span>Subjective terms such as "modern", "simple", or "ASAP" mean different things to clients and builders.</span>
+              </li>
+              <li>
+                <i data-lucide="message-square-off" class="icon-sm" style="color: var(--color-outline); margin-top: 3px;" aria-hidden="true"></i>
+                <span>Guessing missing details—or letting a tool silently invent them—causes rework and misaligned expectations.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="paper-card card-3d-hover reveal reveal-delay-1">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;">
+              <h3 class="headline-md">How BriefReady approaches it</h3>
+              <span class="status-pill status-pill--confirmed">Evidence-First</span>
+            </div>
+            <p class="body-md">
+              BriefReady behaves like a sharp proofreader sitting beside the original client message—separating verified facts from open questions.
+            </p>
+            <ul class="story-list">
+              <li>
+                <i data-lucide="check-circle-2" class="icon-sm" style="color: var(--color-confirmed); margin-top: 3px;" aria-hidden="true"></i>
+                <span><strong>Confirmed</strong> requirements always cite the client's exact words as verifiable evidence.</span>
+              </li>
+              <li>
+                <i data-lucide="search" class="icon-sm" style="color: var(--color-unclear); margin-top: 3px;" aria-hidden="true"></i>
+                <span><strong>Unclear</strong> phrases and <strong>Missing</strong> decisions stay openly flagged—never disguised as agreed facts.</span>
+              </li>
+              <li>
+                <i data-lucide="refresh-cw" class="icon-sm" style="color: var(--color-primary); margin-top: 3px;" aria-hidden="true"></i>
+                <span>Prioritised questions make follow-up effortless, and client replies merge back into the editable brief and checklist.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="story-quote-strip reveal">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span class="label-sm" style="color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.06em;">The Three-State Promise</span>
+            <p style="font-size: 15px; color: var(--color-on-surface); font-weight: 500;">
+              Every item in a BriefReady brief carries a clear status so neither client nor developer has to guess what is locked in.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="status-pill status-pill--confirmed"><i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>Confirmed</span>
+            <span class="status-pill status-pill--unclear"><i data-lucide="help-circle" class="icon-sm" aria-hidden="true"></i>Unclear</span>
+            <span class="status-pill status-pill--missing">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 2.5"></circle></svg>
+              Missing
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: MEET OUR TEAM
+         ==================================================================== -->
+    <section id="team" class="section-band">
+      <div class="container">
+        <div class="section-header section-header--row reveal">
+          <div style="display: flex; flex-direction: column; gap: 10px; max-width: 600px;">
+            <span class="section-kicker">Meet Our Team</span>
+            <h2 class="headline-lg">Four contributors, one cohesive system.</h2>
+            <p class="body-lg">
+              Each member owns a distinct layer of BriefReady—from interface flow and accessibility to AI prompt verification and database persistence.
+            </p>
+          </div>
+
+          <!-- Interactive Discipline Filter -->
+          <div class="filter-bar" role="group" aria-label="Filter team members by discipline">
+            <button type="button" class="filter-chip is-active" data-team-filter="all">All Members (4)</button>
+            <button type="button" class="filter-chip" data-team-filter="frontend">UI/UX &amp; Frontend</button>
+            <button type="button" class="filter-chip" data-team-filter="backend">Backend &amp; AI</button>
+            <button type="button" class="filter-chip" data-team-filter="database">Database</button>
+          </div>
+        </div>
+
+        <div class="team-grid" id="team-grid">
+
+          <!-- Member 1: Saad Parkar -->
+          <article class="member-card card-3d-hover reveal" data-disciplines="frontend backend">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <header class="member-head">
+                <div class="member-avatar" aria-hidden="true">SP</div>
+                <div class="member-identity">
+                  <h3 class="member-name">Saad Parkar</h3>
+                  <span class="member-role">UI/UX, Frontend, Backend Support</span>
+                </div>
+              </header>
+
+              <div>
+                <div class="member-contrib-label">Contribution</div>
+                <ul class="member-contrib-list">
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Designs the user flow and interface.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Builds evidence cards.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Supports backend API development.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="member-tags">
+              <span class="skill-tag">User Flow &amp; UI/UX</span>
+              <span class="skill-tag">Evidence Cards</span>
+              <span class="skill-tag">Backend API Support</span>
+            </div>
+          </article>
+
+          <!-- Member 2: Owais Naguthane -->
+          <article class="member-card card-3d-hover reveal reveal-delay-1" data-disciplines="frontend">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <header class="member-head">
+                <div class="member-avatar" aria-hidden="true">ON</div>
+                <div class="member-identity">
+                  <h3 class="member-name">Owais Naguthane</h3>
+                  <span class="member-role">UI/UX, Frontend</span>
+                </div>
+              </header>
+
+              <div>
+                <div class="member-contrib-label">Contribution</div>
+                <ul class="member-contrib-list">
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Builds interface components.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Develops the checklist and copy options.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Handles the walkthrough and accessibility.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="member-tags">
+              <span class="skill-tag">Interface Components</span>
+              <span class="skill-tag">Checklist &amp; Copy Options</span>
+              <span class="skill-tag">Walkthrough &amp; Accessibility</span>
+            </div>
+          </article>
+
+          <!-- Member 3: Lohitaksha Raina -->
+          <article class="member-card card-3d-hover reveal" data-disciplines="backend">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <header class="member-head">
+                <div class="member-avatar" aria-hidden="true">LR</div>
+                <div class="member-identity">
+                  <h3 class="member-name">Lohitaksha Raina</h3>
+                  <span class="member-role">Group Leader, Backend Integration</span>
+                </div>
+              </header>
+
+              <div>
+                <div class="member-contrib-label">Contribution</div>
+                <ul class="member-contrib-list">
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Builds the backend API.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Develops Gemini prompts.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Implements Zod checks and the quote verifier.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Works on the client reply merger.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="member-tags">
+              <span class="skill-tag">Group Leader</span>
+              <span class="skill-tag">Gemini Prompts &amp; API</span>
+              <span class="skill-tag">Zod &amp; Quote Verifier</span>
+              <span class="skill-tag">Client Reply Merger</span>
+            </div>
+          </article>
+
+          <!-- Member 4: Omkar Arali -->
+          <article class="member-card card-3d-hover reveal reveal-delay-1" data-disciplines="database">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <header class="member-head">
+                <div class="member-avatar" aria-hidden="true">OA</div>
+                <div class="member-identity">
+                  <h3 class="member-name">Omkar Arali</h3>
+                  <span class="member-role">Database Integration</span>
+                </div>
+              </header>
+
+              <div>
+                <div class="member-contrib-label">Contribution</div>
+                <ul class="member-contrib-list">
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Sets up the Supabase database.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Handles access rules.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Implements save and delete features.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                    <span>Tests stored data.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="member-tags">
+              <span class="skill-tag">Supabase PostgreSQL</span>
+              <span class="skill-tag">Access Rules</span>
+              <span class="skill-tag">Save &amp; Delete</span>
+              <span class="skill-tag">Stored Data Testing</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: HOW WE WORK
+         ==================================================================== -->
+    <section id="how-we-work" class="section-band section-band--tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">How We Work</span>
+          <h2 class="headline-lg">From raw client message to verified, saved brief.</h2>
+          <p class="body-lg">
+            Every area of development connects cleanly so that interface clarity, verified AI extraction, and database storage work as one reliable workflow.
+          </p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-card card-3d-hover reveal">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="step-badge-row">
+                <span class="step-icon-box" aria-hidden="true"><i data-lucide="pen-tool" class="icon-md"></i></span>
+                <span class="step-index">01 · UX &amp; UI</span>
+              </div>
+              <h3 class="title-lg">User Experience &amp; Interface Design</h3>
+              <p class="body-md">
+                Designs the paste-to-review flow and evidence cards so users always see the client's original wording alongside every status decision.
+              </p>
+            </div>
+            <div class="workflow-owners">Led by <strong>Saad Parkar</strong> &amp; <strong>Owais Naguthane</strong></div>
+          </article>
+
+          <article class="workflow-card card-3d-hover reveal reveal-delay-1">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="step-badge-row">
+                <span class="step-icon-box" aria-hidden="true"><i data-lucide="layout-grid" class="icon-md"></i></span>
+                <span class="step-index">02 · FRONTEND</span>
+              </div>
+              <h3 class="title-lg">Frontend Components &amp; Accessibility</h3>
+              <p class="body-md">
+                Builds reusable HTML, CSS, and JavaScript components, deliverables checklists, one-click copy tools, guided walkthroughs, and accessible controls.
+              </p>
+            </div>
+            <div class="workflow-owners">Led by <strong>Owais Naguthane</strong> &amp; <strong>Saad Parkar</strong></div>
+          </article>
+
+          <article class="workflow-card card-3d-hover reveal reveal-delay-2">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="step-badge-row">
+                <span class="step-icon-box" aria-hidden="true"><i data-lucide="cpu" class="icon-md"></i></span>
+                <span class="step-index">03 · BACKEND &amp; AI</span>
+              </div>
+              <h3 class="title-lg">API, Gemini JSON &amp; Quote Verification</h3>
+              <p class="body-md">
+                Supabase Edge Functions invoke the Google Gemini API for structured JSON output, validated through Zod schemas, a custom quote verifier, and client reply merging.
+              </p>
+            </div>
+            <div class="workflow-owners">Led by <strong>Lohitaksha Raina</strong> (API support: <strong>Saad Parkar</strong>)</div>
+          </article>
+
+          <article class="workflow-card card-3d-hover reveal reveal-delay-3">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="step-badge-row">
+                <span class="step-icon-box" aria-hidden="true"><i data-lucide="database" class="icon-md"></i></span>
+                <span class="step-index">04 · DATABASE</span>
+              </div>
+              <h3 class="title-lg">Database Persistence &amp; Access Rules</h3>
+              <p class="body-md">
+                Configures Supabase PostgreSQL tables, enforces access rules, powers save and delete workflows, and verifies stored brief integrity.
+              </p>
+            </div>
+            <div class="workflow-owners">Led by <strong>Omkar Arali</strong></div>
+          </article>
+        </div>
+
+        <!-- Architecture & Transparency Stack Summary -->
+        <div class="stack-panel reveal">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px;">
+            <div>
+              <h3 class="headline-md">Technology &amp; Tooling Overview</h3>
+              <p class="body-md">Every layer of BriefReady's stack and planning process, documented openly.</p>
+            </div>
+            <span class="status-pill status-pill--answer">Transparent Disclosure</span>
+          </div>
+
+          <div class="stack-grid">
+            <div class="stack-item">
+              <span class="stack-item-label">Frontend</span>
+              <span class="stack-item-value">HTML, CSS &amp; JavaScript</span>
+              <span class="stack-item-note">Editorial UI, evidence cards, checklists, copy tools, and accessibility</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-item-label">Backend</span>
+              <span class="stack-item-value">Supabase Edge Functions</span>
+              <span class="stack-item-note">Serverless API layer handling analysis requests and reply merges</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-item-label">AI Extraction</span>
+              <span class="stack-item-value">Google Gemini API (JSON)</span>
+              <span class="stack-item-note">Structured JSON extraction of confirmed, unclear, and missing items</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-item-label">Validation</span>
+              <span class="stack-item-value">Zod &amp; Custom Quote Verifier</span>
+              <span class="stack-item-note">Schema checks and verbatim quote grounding against client input</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-item-label">Database</span>
+              <span class="stack-item-value">Supabase PostgreSQL</span>
+              <span class="stack-item-note">Structured storage, access rules, save/delete operations, and data testing</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-item-label">Planning &amp; Drafting Support</span>
+              <span class="stack-item-value">Claude (AI Assistance)</span>
+              <span class="stack-item-note">Used transparently to help structure, draft, and design the project plan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: WHAT DEFINES US
+         ==================================================================== -->
+    <section id="principles" class="section-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">What Defines Us</span>
+          <h2 class="headline-lg">The engineering principles behind every decision.</h2>
+          <p class="body-lg">
+            BriefReady reflects how our team thinks about trustworthy software—especially when AI assists with human agreements.
+          </p>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card card-3d-hover reveal">
+            <span class="step-icon-box" aria-hidden="true"><i data-lucide="shield-check" class="icon-md"></i></span>
+            <h3 class="title-lg">Clarity over assumptions</h3>
+            <p class="body-md">
+              Unanswered questions belong in the open. If the client did not specify a deadline, page count, or budget, BriefReady marks it missing rather than guessing.
+            </p>
+          </article>
+
+          <article class="principle-card card-3d-hover reveal reveal-delay-1">
+            <span class="step-icon-box" aria-hidden="true"><i data-lucide="quote" class="icon-md"></i></span>
+            <h3 class="title-lg">Evidence-based understanding</h3>
+            <p class="body-md">
+              Confirmed items and flagged ambiguities are anchored directly to the client's own phrasing and checked by our custom quote verifier.
+            </p>
+          </article>
+
+          <article class="principle-card card-3d-hover reveal reveal-delay-2">
+            <span class="step-icon-box" aria-hidden="true"><i data-lucide="wrench" class="icon-md"></i></span>
+            <h3 class="title-lg">Practical problem-solving</h3>
+            <p class="body-md">
+              We focus on the real moment a freelancer receives a message—turning it into an editable brief, checklist, and copy-ready client questions without bloat.
+            </p>
+          </article>
+
+          <article class="principle-card card-3d-hover reveal">
+            <span class="step-icon-box" aria-hidden="true"><i data-lucide="users-round" class="icon-md"></i></span>
+            <h3 class="title-lg">True cross-layer collaboration</h3>
+            <p class="body-md">
+              Interface flow, frontend components, backend validation, and database rules are built together so user edits and client replies stay consistent end to end.
+            </p>
+          </article>
+
+          <article class="principle-card card-3d-hover reveal reveal-delay-1">
+            <span class="step-icon-box" aria-hidden="true"><i data-lucide="accessibility" class="icon-md"></i></span>
+            <h3 class="title-lg">Accessibility &amp; usability</h3>
+            <p class="body-md">
+              Status is never communicated by color alone—every badge pairs clear icons and labels, backed by keyboard-friendly layouts and a guided walkthrough.
+            </p>
+          </article>
+
+          <article class="principle-card card-3d-hover reveal reveal-delay-2">
+            <span class="step-icon-box" aria-hidden="true"><i data-lucide="file-check-2" class="icon-md"></i></span>
+            <h3 class="title-lg">Honest human oversight</h3>
+            <p class="body-md">
+              BriefReady drafts and verifies, but people stay in control: every brief field is editable, and client replies explicitly update status when confirmed.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: CLOSING SECTION
+         ==================================================================== -->
+    <section class="section-band section-band--tinted">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <span class="label-md" style="color: #A5B4FC; text-transform: uppercase; letter-spacing: 0.08em;">Our Guiding Belief</span>
+            <h2 class="headline-lg">Before the work begins, make sure everyone is on the same page.</h2>
+            <p class="body-lg">
+              Clear requirements protect both the client's vision and the builder's craft. Try BriefReady right now with your own client request.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href="workspace.html" class="btn btn-inverse btn-lg">
+              <span>Create Your Brief</span>
+              <i data-lucide="arrow-right" class="icon-md" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span class="brand-mark" style="width: 28px; height: 28px;" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+          </span>
+          <strong style="font-family: var(--font-display); font-size: 1rem;">BriefReady</strong>
+          <span style="color: var(--color-outline-variant);" aria-hidden="true">—</span>
+          <span class="body-md">Built by Saad Parkar, Owais Naguthane, Lohitaksha Raina &amp; Omkar Arali.</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="workspace.html" class="nav-link">Workspace</a>
+          <a href="brief.html" class="nav-link">Editable Brief</a>
+          <a href="team.html" class="nav-link active">Team</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="scripts/navigation.js?v=2" defer></script>
+  <script src="scripts/team.js" defer></script>
+</body>
+</html>

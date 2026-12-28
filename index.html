@@ -11,10 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles/colors-and-fonts.css">
-  <link rel="stylesheet" href="styles/main.css">
-  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/main.css?v=2">
+  <link rel="stylesheet" href="styles/components.css?v=2">
   <link rel="stylesheet" href="styles/animations.css">
-  <link rel="stylesheet" href="styles/responsive.css">
+  <link rel="stylesheet" href="styles/responsive.css?v=2">
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
 </head>
@@ -41,11 +41,15 @@
         <a href="#how-it-works" class="nav-toggle-item">How It Works</a>
         <a href="#features" class="nav-toggle-item">Features</a>
         <a href="#benefits" class="nav-toggle-item">Benefits</a>
+        <a href="team.html" class="nav-toggle-item">Team</a>
       </nav>
 
       <!-- Right Action Controls -->
       <div class="header-actions header-actions--desktop">
-        <a href="brief.html" class="btn btn-ghost btn-sm">Brief Editor</a>
+        <a href="brief.html" class="btn btn-editor-highlight btn-sm">
+          <i data-lucide="file-edit" class="icon-sm" aria-hidden="true"></i>
+          <span>Brief Editor</span>
+        </a>
         <a href="workspace.html" class="btn btn-primary btn-sm">
           <span>Create Your Brief</span>
           <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i>
@@ -65,6 +69,7 @@
       <a href="#benefits" class="nav-link">Benefits</a>
       <a href="workspace.html" class="nav-link">Workspace</a>
       <a href="brief.html" class="nav-link">Editable Brief</a>
+      <a href="team.html" class="nav-link">Team</a>
       <a href="workspace.html" class="btn btn-primary" style="margin-top: 6px;">Create Your Brief</a>
     </nav>
   </header>
@@ -446,6 +451,7 @@
           <a href="index.html" class="nav-link">Home</a>
           <a href="workspace.html" class="nav-link">Workspace</a>
           <a href="brief.html" class="nav-link">Editable Brief</a>
+          <a href="team.html" class="nav-link">Team</a>
           <a href="workspace.html?sample=ecommerce" class="nav-link" style="color: var(--color-primary);">Try Demo</a>
         </div>
       </div>
@@ -461,7 +467,7 @@
   <script src="scripts/project-storage.js" defer></script>
   <script src="scripts/request-analyzer.js" defer></script>
   <script src="scripts/client-questions.js" defer></script>
-  <script src="scripts/navigation.js" defer></script>
+  <script src="scripts/navigation.js?v=2" defer></script>
   <script src="scripts/main.js" defer></script>
 </body>
 </html>
