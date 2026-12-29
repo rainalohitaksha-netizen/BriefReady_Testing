@@ -1,0 +1,19 @@
+{
+  "name": "briefready-backend",
+  "version": "1.0.0",
+  "description": "BriefReady Ambiguity Meter (Level 1/2/3 router) and Mode 3 Deep Analyzer (Gemini + Zod + Quote Verification)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "fuse.js": "^7.1.0",
+    "zod": "^3.24.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

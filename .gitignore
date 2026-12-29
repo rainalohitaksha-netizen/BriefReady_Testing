@@ -1,3 +1,5 @@
 .DS_Store
 Thumbs.db
+backend/.env
+backend/node_modules/
 

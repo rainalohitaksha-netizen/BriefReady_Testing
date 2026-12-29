@@ -1,0 +1,31 @@
+# Promptfoo Dev-Only Configuration for BriefReady Mode 3
+# Run locally during development: npx promptfoo@latest eval -c backend/promptfoo/promptfooconfig.yaml
+# Never bundled into the live site.
+
+description: "BriefReady Mode 3 Deep Analyzer Prompt Evaluation"
+
+prompts:
+  - |
+    You are BriefReady's Mode 3 Deep Analyzer. Extract confirmed, unclear, and missing items from:
+    {{request}}
+    Every confirmed/unclear item MUST cite an exact verbatim substring from the request.
+
+providers:
+  - id: google:gemini-3.5-flash-lite
+    config:
+      temperature: 0.1
+      responseMimeType: application/json
+
+tests:
+  - vars:
+      request: "Build an e-commerce website with product pages and online payment. Make it modern and complete it ASAP. Customers should also be able to create accounts and view orders on mobile. We'll send the product images."
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "output.includes('modern') && output.includes('ASAP')"
+  - vars:
+      request: "We need a website redesign with a contact form, blog section, and pricing page. Make it sleek and user-friendly, and finish quickly so we can launch soon."
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "output.includes('sleek') && output.includes('soon')"
