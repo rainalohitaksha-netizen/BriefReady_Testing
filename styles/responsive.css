@@ -100,7 +100,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (min-width: 768px) and (max-width: 900px) {
   body[data-page="landing"] .header-inner {
     flex-wrap: wrap;
     row-gap: 8px;

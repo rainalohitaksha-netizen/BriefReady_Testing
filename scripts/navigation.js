@@ -293,6 +293,97 @@
     });
   }
 
+  const WELCOME_STORAGE_KEY = 'briefready_welcome_seen_v1';
+
+  function hasSeenWelcome() {
+    try {
+      if (global.localStorage.getItem(WELCOME_STORAGE_KEY) === '1') return true;
+    } catch (err) {}
+    try {
+      if (global.sessionStorage.getItem(WELCOME_STORAGE_KEY) === '1') return true;
+    } catch (err) {}
+    return false;
+  }
+
+  function markWelcomeSeen() {
+    try {
+      global.localStorage.setItem(WELCOME_STORAGE_KEY, '1');
+    } catch (err) {}
+    try {
+      global.sessionStorage.setItem(WELCOME_STORAGE_KEY, '1');
+    } catch (err) {}
+  }
+
+  function initWelcomeModal() {
+    if (hasSeenWelcome()) return;
+
+    const previousFocus = document.activeElement;
+    const backdrop = document.createElement('div');
+    backdrop.className = 'welcome-modal-backdrop no-print';
+    backdrop.id = 'welcome-modal';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-labelledby', 'welcome-modal-title');
+
+    backdrop.innerHTML =
+      '<div class="welcome-modal-card">' +
+        '<span class="welcome-modal-kicker">BriefReady · Welcome</span>' +
+        '<h2 id="welcome-modal-title" class="welcome-modal-heading">Hello!</h2>' +
+        '<p class="welcome-modal-lead">Team E-Genesis welcomes you.</p>' +
+        '<div class="welcome-modal-body">' +
+          '<p>We appreciate you taking the time to explore our website. To get the best experience, we recommend opening the website on a PC or laptop, as some features and layouts are better experienced on a larger screen.</p>' +
+          '<p>Thank you for visiting and supporting our work.</p>' +
+          '<p>We hope you have a smooth and pleasant experience!</p>' +
+        '</div>' +
+        '<p class="welcome-modal-signoff">Warm regards,<br><strong>Team E-Genesis</strong></p>' +
+        '<div class="welcome-modal-actions">' +
+          '<button type="button" id="welcome-continue-btn" class="btn btn-primary">Continue to Website</button>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(backdrop);
+    const prevOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    const continueBtn = document.getElementById('welcome-continue-btn');
+
+    function closeWelcome() {
+      markWelcomeSeen();
+      backdrop.classList.remove('is-open');
+      document.body.style.overflow = prevOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+      setTimeout(function () {
+        if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+        if (previousFocus && typeof previousFocus.focus === 'function') {
+          previousFocus.focus();
+        }
+      }, 200);
+    }
+
+    function onKeyDown(e) {
+      if (e.key === 'Escape') {
+        closeWelcome();
+      } else if (e.key === 'Tab' && continueBtn) {
+        e.preventDefault();
+        continueBtn.focus();
+      }
+    }
+
+    if (continueBtn) {
+      continueBtn.addEventListener('click', closeWelcome);
+    }
+
+    document.addEventListener('keydown', onKeyDown);
+
+    requestAnimationFrame(function () {
+      backdrop.classList.add('is-open');
+      if (continueBtn) continueBtn.focus();
+    });
+  }
+
   BR.UI = {
     refreshIcons: refreshIcons,
     escapeHtml: escapeHtml,
@@ -307,6 +398,7 @@
     initMobileMenu();
     initScrollReveal();
     initNavToggleBars();
+    initWelcomeModal();
     refreshIcons();
   });
 })(window);

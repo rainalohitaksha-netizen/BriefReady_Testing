@@ -11,10 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles/colors-and-fonts.css">
-  <link rel="stylesheet" href="styles/main.css?v=2">
-  <link rel="stylesheet" href="styles/components.css?v=2">
+  <link rel="stylesheet" href="styles/main.css?v=3">
+  <link rel="stylesheet" href="styles/components.css?v=3">
   <link rel="stylesheet" href="styles/animations.css">
-  <link rel="stylesheet" href="styles/responsive.css?v=2">
+  <link rel="stylesheet" href="styles/responsive.css?v=3">
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
 </head>
@@ -45,7 +45,7 @@
           <span>Request</span>
         </button>
         <button type="button" class="nav-toggle-item" id="step-review" data-jump-step="review">
-          <i data-lucide="scan-search" class="icon-sm" aria-hidden="true"></i>
+          <i data-lucide="file-search" class="icon-sm" aria-hidden="true"></i>
           <span>Analysis</span>
         </button>
         <button type="button" class="nav-toggle-item" id="step-questions" data-jump-step="questions">
@@ -122,16 +122,16 @@
         </div>
       </section>
 
-      <!-- Proofreader Status Key -->
+      <!-- Status Guide -->
       <section class="paper-card paper-card--compact paper-card--tinted" aria-label="Status key">
-        <h3 class="label-md" style="text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-on-surface-variant); margin-bottom: 10px;">Proofreader Status Key</h3>
+        <h3 class="label-md" style="text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-on-surface-variant); margin-bottom: 10px;">Status Guide</h3>
         <div style="display: flex; flex-direction: column; gap: 10px;">
           <div style="display: flex; flex-direction: column; gap: 4px;">
             <span class="status-pill status-pill--confirmed" style="width: fit-content;">
               <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
               <span>Confirmed</span>
             </span>
-            <p class="body-md" style="font-size: 12.5px;">Explicitly stated by the client with a verbatim quote.</p>
+            <p class="body-md" style="font-size: 12.5px;">Clearly stated by the client with a direct quote.</p>
           </div>
           <div style="display: flex; flex-direction: column; gap: 4px;">
             <span class="status-pill status-pill--unclear" style="width: fit-content;">
@@ -160,7 +160,7 @@
           <span class="section-kicker">Project Brief Workspace</span>
           <h1 class="headline-lg">Paste a client request to begin review.</h1>
           <p class="body-md" style="max-width: 64ch;">
-            BriefReady uses deterministic browser-side rule matching to separate confirmed facts, vague phrases, and missing decisions—without fabricating details.
+            Paste a client message below to separate confirmed details, unclear phrases, and missing information.
           </p>
         </div>
         <a href="brief.html" id="top-open-brief-link" class="btn btn-secondary btn-sm" hidden>
@@ -205,7 +205,7 @@
             <textarea id="client-request-input" class="text-area" rows="6" placeholder="Paste your client's message here, or pick an example above (e.g., &quot;Build an e-commerce website with product pages and online payment. Make it modern and complete it ASAP.&quot;)..." aria-describedby="composer-hint input-error"></textarea>
 
             <div id="composer-hint" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--color-outline);">
-              <span>Processed locally in your browser · Original wording preserved verbatim</span>
+              <span>Original client wording stays intact alongside your review</span>
               <span class="tabular-nums"><strong id="char-count" style="color: var(--color-on-surface);">0</strong> characters · <strong id="word-count" style="color: var(--color-on-surface);">0</strong> words</span>
             </div>
           </div>
@@ -223,7 +223,7 @@
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px;">
             <div style="display: flex; flex-wrap: wrap; gap: 8px;">
               <button type="button" id="try-example-btn" class="btn btn-secondary">
-                <i data-lucide="wand-2" class="icon-sm" style="color: var(--color-primary);" aria-hidden="true"></i>
+                <i data-lucide="file-plus" class="icon-sm" style="color: var(--color-primary);" aria-hidden="true"></i>
                 <span>Load Example Request</span>
               </button>
               <button type="button" id="clear-request-btn" class="btn btn-ghost">
@@ -233,7 +233,7 @@
             </div>
 
             <button type="button" id="analyse-request-btn" class="btn btn-primary btn-lg">
-              <i data-lucide="scan-text" class="icon-md" aria-hidden="true"></i>
+              <i data-lucide="check-square" class="icon-md" aria-hidden="true"></i>
               <span>Analyse Request</span>
             </button>
           </div>
@@ -243,9 +243,9 @@
         <div id="analysis-loading" hidden aria-live="polite" style="padding: 28px 20px; border-radius: var(--radius-md); background-color: var(--color-surface-container-low); border: 1px solid var(--color-outline-variant); display: flex; flex-direction: column; gap: 12px;">
           <div style="display: flex; align-items: center; gap: 10px;">
             <i data-lucide="loader-2" class="icon-md spin-icon" style="color: var(--color-primary);" aria-hidden="true"></i>
-            <span class="title-md">Marking up client message…</span>
+            <span class="title-md">Reviewing client message…</span>
           </div>
-          <p class="body-md">Extracting verbatim confirmed phrases, flagging vague terms, and detecting missing scoping decisions.</p>
+          <p class="body-md">Checking confirmed details, unclear phrases, and missing information.</p>
           <div class="readiness-track" style="width: 100%; height: 8px;">
             <div id="loading-bar-fill" class="loading-bar-fill"></div>
           </div>
@@ -403,7 +403,7 @@
               <!-- Unclassified / Manual Review Safety Net -->
               <div class="category-section" id="group-review" hidden>
                 <div class="category-heading">
-                  <span>Flagged for Manual Review — Unclassified Clauses</span>
+                  <span>Items for Manual Review</span>
                   <span id="grp-count-review" class="tabular-nums">0</span>
                 </div>
                 <div id="list-review" style="display: flex; flex-direction: column; gap: 12px;"></div>
@@ -463,7 +463,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span class="body-md"><strong>BriefReady</strong> · Honest scoping workspace · All analysis runs locally in your browser.</span>
+      <span class="body-md"><strong>BriefReady</strong> · Clear project briefs from client messages.</span>
       <div class="footer-links">
         <a href="index.html" class="nav-link">Home</a>
         <a href="brief.html" class="nav-link">Editable Brief</a>
@@ -477,7 +477,7 @@
   <script src="scripts/project-storage.js" defer></script>
   <script src="scripts/request-analyzer.js" defer></script>
   <script src="scripts/client-questions.js" defer></script>
-  <script src="scripts/navigation.js?v=2" defer></script>
+  <script src="scripts/navigation.js?v=3" defer></script>
   <script src="scripts/main.js" defer></script>
 </body>
 </html>

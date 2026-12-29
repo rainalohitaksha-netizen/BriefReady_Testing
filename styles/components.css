@@ -823,6 +823,101 @@
   border-left: 4px solid #EF4444;
 }
 
+/* Initial Visit Welcome Modal (Team E-Genesis) */
+.welcome-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(22, 26, 43, 0.44);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.welcome-modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.welcome-modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-top: 3px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 34px);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transform: translateY(8px);
+  transition: transform 220ms var(--ease-out);
+}
+
+.welcome-modal-backdrop.is-open .welcome-modal-card {
+  transform: translateY(0);
+}
+
+.welcome-modal-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.welcome-modal-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.25rem + 0.6vw, 1.65rem);
+  line-height: 1.25;
+  color: var(--color-on-surface);
+}
+
+.welcome-modal-lead {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.welcome-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-on-surface-variant);
+}
+
+.welcome-modal-signoff {
+  padding-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-on-surface);
+}
+
+.welcome-modal-actions {
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px solid var(--color-surface-container-high);
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 540px) {
+  .welcome-modal-backdrop {
+    padding: 14px;
+  }
+
+  .welcome-modal-actions .btn {
+    width: 100%;
+  }
+}
+
 /* Sample Preset Pills */
 .sample-pills {
   display: flex;
