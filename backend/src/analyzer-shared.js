@@ -4,14 +4,20 @@
 
 const PRIORITY_RANK = { High: 1, Medium: 2, Low: 3 };
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 const FALLBACK_MODELS = [
   'gemini-3.5-flash',
-  'gemini-flash-lite-latest'
+  'gemini-3.1-flash-lite',
+  'gemini-3.6-flash',
+  'gemini-3.7-flash',
+  'gemini-flash-lite-latest',
+  'gemini-flash-latest'
 ];
 
 export async function callGeminiStructured(
   prompt,
-  { apiKey, model = 'gemini-3.5-flash-lite', responseSchema, timeoutMs = 28000, fetchImpl = fetch }
+  { apiKey, model = 'gemini-3.5-flash-lite', responseSchema, timeoutMs = 15000, fetchImpl = fetch }
 ) {
   if (!apiKey) {
     throw new Error('GEMINI_API_KEY is not configured on the server.');
@@ -21,55 +27,63 @@ export async function callGeminiStructured(
   let lastErrorText = '';
   let lastStatus = 0;
 
-  for (const currentModel of candidateModels) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(currentModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+  for (let pass = 1; pass <= 2; pass += 1) {
+    for (const currentModel of candidateModels) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(currentModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-    try {
-      const response = await fetchImpl(url, {
-        method: 'POST',
-        signal: controller.signal,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.1,
-            responseMimeType: 'application/json',
-            ...(responseSchema ? { responseSchema } : {})
+      try {
+        const response = await fetchImpl(url, {
+          method: 'POST',
+          signal: controller.signal,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.1,
+              responseMimeType: 'application/json',
+              ...(responseSchema ? { responseSchema } : {})
+            }
+          })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawText) {
+            throw new Error('Gemini returned an empty response.');
           }
-        })
-      });
 
-      if (response.ok) {
-        const data = await response.json();
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) {
-          throw new Error('Gemini returned an empty response.');
+          const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+          return JSON.parse(cleaned);
         }
 
-        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-        return JSON.parse(cleaned);
-      }
+        lastStatus = response.status;
+        lastErrorText = await response.text();
 
-      lastStatus = response.status;
-      lastErrorText = await response.text();
+        if (lastStatus === 404 || lastStatus === 429 || lastStatus === 503) {
+          continue; // Fail over immediately to next model
+        }
 
-      if (lastStatus === 404 || lastStatus === 429 || lastStatus === 503) {
-        continue; // Fail over immediately to next model
+        throw new Error(`Gemini API error (${lastStatus}): ${lastErrorText.slice(0, 300)}`);
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          lastStatus = 504;
+          lastErrorText = `Timed out after ${timeoutMs}ms on ${currentModel}`;
+          continue;
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
       }
-
-      throw new Error(`Gemini API error (${lastStatus}): ${lastErrorText.slice(0, 300)}`);
-    } catch (err) {
-      if (err.name === 'AbortError') {
-        lastStatus = 504;
-        lastErrorText = `Timed out after ${timeoutMs}ms on ${currentModel}`;
-        continue;
-      }
-      throw err;
-    } finally {
-      clearTimeout(timer);
     }
+
+    if ((lastStatus === 429 || lastStatus === 503) && pass === 1) {
+      await sleep(700);
+      continue;
+    }
+    break;
   }
 
   throw new Error(`Gemini API error (${lastStatus}): ${lastErrorText.slice(0, 300)}`);

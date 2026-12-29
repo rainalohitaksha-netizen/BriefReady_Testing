@@ -19,31 +19,31 @@ export const CategoryEnum = z.enum([
 ]);
 
 export const RawEvidenceItemSchema = z.object({
-  id: z.string().min(1).max(64),
-  category: CategoryEnum.default('Scope'),
-  title: z.string().min(1).max(120),
+  id: z.string().min(1).max(128),
+  category: CategoryEnum.catch('Scope'),
+  title: z.string().min(1).max(300),
   status: StatusEnum,
-  briefText: z.string().min(1).max(500),
-  evidenceQuote: z.string().max(400).nullable().default(null),
-  whyUnclearOrMissing: z.string().max(400).nullable().default(null),
-  question: z.string().max(400).nullable().default(null),
-  priority: PriorityEnum.default('Medium'),
+  briefText: z.string().min(1).max(2000),
+  evidenceQuote: z.string().max(1500).nullable().optional().default(null),
+  whyUnclearOrMissing: z.string().max(1500).nullable().optional().default(null),
+  question: z.string().max(1500).nullable().optional().default(null),
+  priority: PriorityEnum.catch('Medium'),
   isDeliverable: z.boolean().default(false),
-  deliverableName: z.string().max(150).nullable().default(null),
-  definitionOfDone: z.string().max(200).default('To be confirmed')
+  deliverableName: z.string().max(300).nullable().optional().default(null),
+  definitionOfDone: z.string().max(500).nullable().optional().transform((v) => v || 'To be confirmed')
 });
 
 export const PartAnalysisSchema = z.object({
   partIndex: z.number().int().min(1),
-  sourceClause: z.string().min(1).max(600),
-  summary: z.string().min(1).max(300),
+  sourceClause: z.string().min(1).max(2000),
+  summary: z.string().min(1).max(1500),
   status: StatusEnum,
   relatedItemIds: z.array(z.string()).default([])
 });
 
 export const DeepAnalysisGeminiOutputSchema = z.object({
-  projectTitle: z.string().min(1).max(120),
-  items: z.array(RawEvidenceItemSchema).min(1).max(40),
+  projectTitle: z.string().min(1).max(300),
+  items: z.array(RawEvidenceItemSchema).min(1).max(60),
   partByPart: z.array(PartAnalysisSchema).default([])
 });
 
